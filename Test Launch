@@ -13,6 +13,10 @@ should allow all Microsoft devices that run CMD
 
 If you do not know where to find CMD, this is fairly easy to find, just press your Window button or the Start button
 
+If CMD does pick up, try pressing Windows + R that will open up a window for you to paste the code below
+
+"C:\Users\blueg\ThuumLauncher\bin\Release\net8.0-windows\win-x64\publish\ThuumLauncher.exe"
+
 The app is fully functioning with all sorts of things such as more games that will be added to the library at a later
 time, I think that 18 games have been produced inside the app for enjoyment, the computers really directed towards
 the first games in different franchises that are in the gaming world that I will leave out the current games in the
