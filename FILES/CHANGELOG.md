@@ -108,7 +108,7 @@ Successfully implemented and integrated SendGrid email PIN authentication into M
 
 **Test Command:**
 \\\powershell
-\ = "SG.REDACTED_API_KEY.h3vMbyQQMSDy2pdXRG7VrxZLOdQICNw6y0mJtscKKvA"
+\ = "SG.YOUR_API_KEY_HERE"
 Invoke-WebRequest -Uri "https://api.sendgrid.com/v3/mail/send" \
   -Method Post \
   -Headers @{"Authorization" = "Bearer \"} \
@@ -136,7 +136,7 @@ Invoke-WebRequest -Uri "https://api.sendgrid.com/v3/mail/send" \
 **Content:**
 \\\json
 {
-  "ApiKey": "SG.REDACTED_API_KEY.h3vMbyQQMSDy2pdXRG7VrxZLOdQICNw6y0mJtscKKvA",
+  "ApiKey": "SG.YOUR_API_KEY_HERE",
   "SavedAt": "2026-12-03T20:28:37.4811801Z"
 }
 \\\
@@ -297,4 +297,5 @@ Invoke-WebRequest -Uri "https://api.sendgrid.com/v3/mail/send" \
 **Status:** ? COMPLETE  
 **Version:** 1.0  
 **Next Phase:** Production Testing & Monitoring
+
 

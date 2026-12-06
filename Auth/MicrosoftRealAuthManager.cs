@@ -38,9 +38,9 @@ namespace ThuumLauncher.Auth
         private IPublicClientApplication? pca;
         
         // Azure AD App Registration - configured for personal and work accounts
-        private const string ClientId = "4c5587dd-9fe0-48a0-9400-73b16bd380bd";
+        private const string ClientId = "YOUR_AZURE_CLIENT_ID";
         private const string TenantId = "common"; // Multi-tenant
-        private const string ClientSecret = "sjS8Q~yy3ydDrlQV2ISqAmt85qA_peDGCAzu7aPl";
+        private const string ClientSecret = "YOUR_AZURE_CLIENT_SECRET";
         
         private static readonly string[] Scopes = new[] 
         { 

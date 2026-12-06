@@ -123,7 +123,7 @@ Request to SendGrid API
 
 ```json
 {
-  "ApiKey": "SG.REDACTED_API_KEY.h3vMbyQQMSDy2pdXRG7VrxZLOdQICNw6y0mJtscKKvA",
+  "ApiKey": "SG.YOUR_API_KEY_HERE",
   "SavedAt": "2026-12-03T20:28:37.4811801Z"
 }
 ```
@@ -282,4 +282,5 @@ SendPinEmailAsync()
 **Architecture Version:** 1.0  
 **Date:** December 3, 2026  
 **Status:** Production Ready
+
 

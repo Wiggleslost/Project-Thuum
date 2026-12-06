@@ -18,7 +18,7 @@ Your Microsoft Thuum app now has **fully functional email PIN authentication** u
    - 3 attempt limit for security
 
 3. **SendGrid Configuration**
-   - API key: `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`
+   - API key: `SG.YOUR_API_KEY_HERE`
    - From email: blueguitar1978@gmail.com
    - Verified sender email is active
 
@@ -166,3 +166,4 @@ If email PIN authentication doesn't work:
 **Status:** ✅ COMPLETE & TESTED  
 **Date:** December 3, 2026  
 **Version:** 1.0
+

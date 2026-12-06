@@ -28,7 +28,7 @@ The app will check these locations in order and use the first available key.
 ### Loaded Configuration
 ```json
 {
-  "ApiKey": "SG.REDACTED_API_KEY.h3vMbyQQMSDy2pdXRG7VrxZLOdQICNw6y0mJtscKKvA",
+  "ApiKey": "SG.YOUR_API_KEY_HERE",
   "SavedAt": "2026-12-03T20:28:37.4811801Z"
 }
 ```
@@ -153,4 +153,5 @@ If the API key is not found on startup, the app will:
 
 **Last Updated:** 2026-12-03  
 **Status:** ✅ Production Ready
+
 

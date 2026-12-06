@@ -7,7 +7,7 @@ C:\Users\blueg\AppData\Roaming\ThuumLauncher\sendgrid_config.json
 
 ## API Key
 ```
-SG.REDACTED_API_KEY.h3vMbyQQMSDy2pdXRG7VrxZLOdQICNw6y0mJtscKKvA
+SG.YOUR_API_KEY_HERE
 ```
 
 ## SendGrid Account
@@ -96,4 +96,5 @@ dotnet run --configuration Release
 
 ---
 **Last Updated:** December 3, 2026 | **Status:** ✅ Production Ready
+
 
