@@ -1,0 +1,82 @@
+# Build outputs
+bin/
+obj/
+*.exe
+*.dll
+*.pdb
+
+# Visual Studio
+.vs/
+*.sln.iml
+*.user
+*.userosscache
+*.sln.docstates
+
+# Visual Studio Code
+.vscode/
+*.code-workspace
+
+# MSIX/AppX packages
+AppPackages/
+*.msix
+*.msixbundle
+*.appx
+*.appxbundle
+
+# NuGet
+*.nupkg
+*.snupkg
+.nuget/
+
+# User-specific files
+*.rsuser
+*.suo
+*.suo
+*.tmp
+*.aps
+
+# Certificates
+*.pfx
+*.cer
+*.pem
+
+# Temporary files
+*.tmp
+*.temp
+~$*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Node dependencies (if using npm)
+node_modules/
+npm-debug.log
+
+# Python cache (if using Python scripts)
+__pycache__/
+*.py[cod]
+
+# Local environment files
+.env
+.env.local
+*.local
+
+# Build artifacts
+publish/
+Release/
+Debug/
+
+# Test results
+TestResults/
+*.trx

@@ -1,0 +1,553 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ðŸ›ï¸ Thuum Launcher - Microsoft Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1rem 2rem;
+            border-bottom: 2px solid #0078d4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-buttons button {
+            background: transparent;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-buttons button:hover {
+            color: #0078d4;
+        }
+
+        .nav-buttons .account-btn {
+            background: #0078d4;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .breadcrumb {
+            color: #0078d4;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #0078d4;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .product-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: start;
+        }
+
+        .product-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .product-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #0078d4;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .subscription-info {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .subscription-info strong {
+            color: #ffc107;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .buttons button {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-get {
+            background: #0078d4;
+            color: white;
+        }
+
+        .btn-get:hover {
+            background: #005a9e;
+        }
+
+        .btn-share {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-share:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .description {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .description h3 {
+            color: #0078d4;
+            margin-bottom: 1rem;
+        }
+
+        .features {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .features h3 {
+            color: #0078d4;
+            margin-bottom: 1rem;
+        }
+
+        .features ul {
+            list-style: none;
+            columns: 2;
+            gap: 1.5rem;
+        }
+
+        .features li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "âœ“";
+            color: #0078d4;
+            position: absolute;
+            left: 0;
+        }
+
+        .system-requirements {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .system-requirements h3 {
+            color: #0078d4;
+            margin-bottom: 1rem;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .requirement-item {
+            border-left: 3px solid #0078d4;
+            padding-left: 1rem;
+        }
+
+        .requirement-item strong {
+            display: block;
+            color: #0078d4;
+            margin-bottom: 0.25rem;
+        }
+
+        .screenshots-section {
+            margin-bottom: 3rem;
+        }
+
+        .screenshots-section h2 {
+            color: #0078d4;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .screenshot-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .screenshot-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 120, 212, 0.3);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .screenshot-label {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 0.75rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #0078d4;
+            font-weight: bold;
+        }
+
+        .reviews-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .reviews-section h2 {
+            color: #0078d4;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid #0078d4;
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .product-header {
+                grid-template-columns: 1fr;
+            }
+
+            .features ul {
+                columns: 1;
+            }
+
+            .product-info h1 {
+                font-size: 1.8rem;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .buttons button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAwAAAAMACAYAAACTgQCOAAAQAElEQVR4AezcO49l2VUH8DvtwYBtCEYIJEuQGInUIkD+BMTEkJLzHYgJEB+AjNwBERIJERFOiBBCAgRGQjykMX7gGZqq6e7p2tW37j2P/Vhr79+oblfte8/Ze63fOq6ev0byq08//fS1FwPPgGfAM+AZ8Ax4BjwDngHPwBrPwKuLfwgQWFRA2wQIECBAgMCKAgLAilPXMwECBAisLaB7AgSWFhAAlh6/5gkQIECAAAECBFYSeOxVAHhU8CJAgAABAgQIECCwiIAAsMigtUmgFLAiQIAAAQIEVhUQAFadvL4JECBAYE0BXRMgsLyAALD8IwCAAAECBAgQIEBgBYF3PQoA7yR8J0CAAAECBAgQILCAgACwwJC1SKAUsCJAgAABAgRWFhAAVp6+3gkQIEBgLQHdEiBA4EFAAHhA8EWAAAECBAgQIEBgZoGnvQkATzX8TIAAAQIECBAgQGByAQFg8gFrj0ApYEWAAAECBAisLiAArP4E6J8AAQIE1hDQJQECBN4KCABvIXwjQIAAAQIECBAgMKPA854EgOci1gQIECBAgAABAgQmFhAAJh6u1giUAlYECBAgQIAAgctFAPAUECBAgACB2QX0R4AAgScCAsATDD8SIECAAAECBAgQmEngWi8CwDUV7xEgQIAAAQIECBCYVEAAmHSw2iJQClgRIECAAAECBN4ICABvHPxJgAABAgTmFNAVAQIEngkIAM9ALAkQIECAAAECBAjMIPBSDwLASzLeJ0CAAAECBAgQIDChgAAw4VC1RKAUsCJAgAABAgQIvBcQAN5b+IkAAQIECMwloBsCBAhcERAArqB4iwABAgQIECBAgEBmgVu1CwC3dHxGgAABAgQIECBAYDIBAWCygWqHQClgRYAAAQIECBAoBQSA0sOKAAECBAjMIaALAgQIvCAgALwA420CBAgQIECAAAECGQXu1SwA3BPyOQECBAjcEHj98JnX5cKAgWfAM7DlGXj4lRngK0YA+Ld/vFz+6rteDDwDVZ8B/5ua+vfKj384/K+Qn37+g8vf/vufeTHwDHgGPAMbn4H/+vHfD//d/VhAjADwd9+7XP70D70YeAY8A56Brc/AD/778Xf40NePPvvPy1/8wx94RTRQk+fSMxDyGfiXT//64ff2438pePg28CtGABgI4GgCBAgQIECAAAECswhs6UMA2KLkGgIECBAgQIAAAQKTCAgAkwxSGwRKASsCBAgQIECAwHUBAeC6i3cJECBAgEBOAVUTIEDgjoAAcAfIxwQIECBAgAABAgQyCGytUQDYKuU6AgQIECBAgAABAhMICAATDFELBEoBKwIECBAgQIDAywICwMs2PiFAgAABArkEVEuAAIENAgLABiSXECBAgAABAgQIEIgssKc2AWCPlmsJECBAgAABAgQIJBcQAJIPUPkESgErAgQIECBAgMBtAQHgto9PCRAgQIBADgFVEiBAYKOAALARymUECBAgQIAAAQIEIgrsrUkA2CvmegIECBAgQIAAAQKJBQSAxMNTOoFSwIoAAQIECBAgcF9AALhv5AoCBAgQIBBbQHUECBDYISAA7MByKQECBAgQIECAAIFIAkdqEQCOqLmHAAECBAgQIECAQFIBASDp4JRNoBSwIkCAAAECBAhsExAAtjm5igABAgQIxBRQFQECBHYKCAA7wVxOgAABAgQIECBAIILA0RoEgKNy7iNAgAABAgQIECCQUEAASDg0JRMoBawIECBAgAABAtsFBIDtVq4kQIAAAQKxBFRDgACBAwICwAE0txAgQIAAAQIECBAYKXDmbAHgjJ57CRAgQIAAAQIECCQTEACSDUy5BEoBKwIECBAgQIDAPgEBYJ+XqwkQIECAQAwBVRAgQOCggABwEM5tBAgQIECAAAECBEYInD1TADgr6H4CBAgQIECAAAECiQQEgETDUiqBUsCKAAECBAgQILBfQADYb+YOAgQIECAwVsDpBAgQOCEgAJzAcysBAgQIECBAgACBngI1zhIAaijagwABAgQIECBAgEASAQEgyaCUSaAUsCJAgAABAgQIHBMQAI65uYsAAQIECIwRcCoBAgROCggAJwHdToAAAQIECBAgQKCHQK0zBIBakvYhQIAAAQIECBAgkEBAAEgwJCUSKAWsCBAgQIAAAQLHBQSA43buJECAAAECfQWcRoAAgQoCAkAFRFsQIECAAAECBAgQaClQc28BoKamvQgQIECAAAECBAgEFxAAgg9IeQRKASsCBAgQIECAwDkBAeCcn7sJECBAgEAfAacQIECgkoAAUAnSNgQIECBAgAABAgRaCNTeUwCoLWo/AgQIECBAgAABAoEFBIDAw1EagVLAigAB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AgQIECBwQkAAOIHnVgKlgBUBAgQIECBAIL6AABB/RiokQIAAgegC6iNAgEAiAQEg0bCUSoAAAQIECBAgEEsgYzUCQMapqZkAAQIECBAgQIDAQQEB4CCc2wiUAlYECBAgQIAAgRwCAkCOOamSAAECBKIKqIsAAQLJBASAZANTLgECBAgQIECAQAyBrFUIAFknp24CBAgQIECAAAECBwQEgANobiFQClgRIECAAAECBPIICAB5ZqVSAgQIEIgmoB4CBAgkFBAAEg5NyQQIECBAgAABAmMFMp8uAGSentoJECBAgAABAgQI7BQQAHaCuZxAKWBFgAABAgQIEMglIADkmpdqCRAgQCCKgDoIECCQVEAASDo4ZRMgQIAAAQIECIwRyH6qAJB9guonQIAAAQIECBAgsENAANiB5VICpYAVAQIECBAgQCCfgACQb2YqJkCAAIHRAs4nQIBAYgEBIPHwlE6AAAECBAgQINBXYIbTBIAZpqgHAgQIECBAgAABAhsFBICNUC4jUApYESBAgAABAgRyCggAOeemagIECBAYJeBcAgQIJBcQAJIPUPkECBAgQIAAAQJ9BGY5RQCYZZL6IECAAAECBAgQILBBQADYgOQSAqWAFQECBAgQIEAgr4AAkHd2KidAgACB3gLOI0CAwAQCAsAEQ9QCAQIECBAgQIBAW4GZdhcAZpqmXggQIECAAAECBAjcERAARsbxHgAAEABJREFU7gD5mEApYEWAAAECBAgQyC0gAOSen+oJECBAoJeAcwgQIDCJgAAwySC1QYAAAQIECBAg0EZgtl0FgNkmqh8CBAgQIECAAAECNwQEgBs4PiJQClgRIECAAAECBPILCAD5Z6gDAgQIEGgtYH8CBAhMJCAATDRMrRAgQIAAAQIECNQVmHE3AWDGqeqJAAECBAgQIECAwAsCAsALMN4mUApYESBAgAABAgTmEBAA5pijLggQIECglYB9CRAgMJmAADDZQLVDgAABAgQIECBQR2DWXQSAWSerLwIECBAgQIAAAQJXBASAKyjeIlAKWBEgQIAAAQIE5hEQAOaZpU4IECBAoLaA/QgQIDChgAAw4VC1RIAAAQIECBAgcE5g5rsFgJmnqzcCBAgQIECAAAECzwQEgGcglgRKASsCBAgQIECAwFwCAsBc89QNAQIECNQSsA8BAgQmFRAAJh2stggQIECAAAECBI4JzH6XADD7hPVHgAABAgQIECBA4ImAAPAEw48ESgErAgQIECBAgMB8AgLAfDPVEQECBAicFXA/AQIEJhYQACYertYIECBAgAABAgT2CaxwtQCwwpT1SIAAAQIECBAgQOCtgADwFsI3AqWAFQECBAgQIEBgTgEBYM656ooAAQIEjgq4jwABApMLCACTD1h7BAgQIECAAAEC2wRWuUoAWGXS+iRAgAABAgQIECDwICAAPCD4IlAKWBEgQIAAAQIE5hUQAOadrc4IECBAYK+A6wkQILCAgACwwJC1SIAAAQIECBAgcFtgpU8FgJWmrVcCBAgQIECAAIHlBQSA5R8BAKWAFQECBAgQIEBgbgEBYO756o4AAQIEtgq4jgABAosICACLDFqbBAgQIECAAAEC1wVWe1cAWG3i+iVAgAABAgQIEFhaQABYevyaLwWsCBAgQIAAAQLzCwgA889YhwQIECBwT8DnBAgQWEhAAFho2FolQIAAAQIECBAoBVZcCQArTl3PBAgQIECAAAECywoIAMuOXuOlgBUBAgQIECBAYA0BAWCNOeuSAAECBF4S8D4BAgQWExAAFhu4dgkQIECAAAECBN4IrPqnALDq5PVNgAABAgQIECCwpIAAsOTYNV0KWBEgQIAAAQIE1hEQANaZtU4JECBA4LmANQECBBYUEAAWHLqWCRAgQIAAAQKrC6zcvwCw8vT1ToAAAQIECBAgsJyAALDcyDVcClgRIECAAAECBNYSEADWmrduCRAgQOCdgO8ECBBYVEAAWHTw2iZAgAABAgQIrCqwet8CwOpPgP4JECBAgAABAgSWEhAAlhq3ZksBKwIECBAgQIDAegICwHoz1zEBAgQIECBAgMDCAgLAwsPXOgECBAgQIEBgNQH9Xi4CgKeAAAECBAgQIECAwEICAsBCw9bqUwE/EyBAgAABAgTWFBAA1py7rgkQILCugM4JECCwuIAAsPgDoH0CBAgQIECAwCoC+nwjIAC8cfAnAQIECBAgQIAAgSUEBIAlxqzJUsCKAAECBAgQILCugACw7ux1ToAAgfUEdEyAAAEC/m9APQMECBAgQIAAAQLzC+jwvYD/AvDewk8ECBAgQIAAAQIEphcQAKYfsQZLASsCBAgQIECAwNoCAsDa89c9AQIE1hHQKQECBAh8ISAAfMHgDwIECBAgQIAAgVkF9FUKCAClhxUBAgQIECBAgACBqQUEgKnHq7lSwIoAAQIECBAgQEAA8AwQIECAwPwCOiRAgACBLwUEgC8p/ECAAAECBAgQIDCbgH4+FBAAPjTxDgECBAgQIECAAIFpBQSAaUersVLAigABAgQIECBA4FFAAHhU8CJAgACBeQV0RoAAAQKFgABQcFgQIECAAAECBAjMIqCP6wICwHUX7xIgQIAAAQIECBCYUkAAmHKsmioFrAgQIECAAAECBN4JCADvJHwnQIAAgfkEdESAAAECHwgIAB+QeIMAAQIECBAgQCC7gPpfFhAAXrbxCQECBAgQIECAAIHpBASA6UaqoVLAigABAgQIECBA4KmAAPBUw88ECBAgMI+ATggQIEDgqoAAcJXFmwQIECBAgAABAlkF1H1bQAC47eNTAgQIECBAgAABAlMJCABTjVMzpYAVAQIECBAgQIDAcwEB4LmINQECBAjkF9ABAQIECLwoIAC8SOMDAgQIECBAgACBbALqvS8gANw3cgUBAgQIECBAgACBaQQEgGlGqZFSwIoAAQIECBAgQOCagABwTcV7BAgQIJBXQOUECBAgcFNAALjJ40MCBAgQIECAAIEsAurcJiAAbHNyFQECBAgQIECAAIEpBASAKcaoiVLAigABAgQIECBA4CUBAeAlGe8TIECAQD4BFRMgQIDAXQEB4C6RCwgQIECAAAECBKILqG+7gACw3cqVBAgQIECAAAECBNILCADpR6iBUsCKAAECBAgQIEDgloAAcEvHZwQIECCQR0ClBAgQILBJQADYxOQiAgQIECBAgACBqALq2icgAOzzcjUBAgQIECBAgACB1AICQOrxKb4UsCJAgAABAgQIELgnIADcE/I5AQIECMQXUCEBAgQIbBYQADZTuZAAAQIECBAgQCCagHr2CwgA+83cQYAAAQIECBAgQCCtgACQdnQKLwWsCBAgQIAAAQIEtggIAFuUXEOAAAECcQVURoAAAQK7BASAXVwuJkCAAAECBAgQiCKgjmMCAsAxN3cRIECAAAECBAgQSCkgAKQcm6JLASsCBAgQIECAAIGtAgLAVinXESBAgEA8ARURIECAwG4BAWA3mRsIECBAgAABAgRGCzj/uIAAcNzOnQQIECBAgAABAgTSCQgA6Uam4FLAigABAgQIECBAYI+AALBHy7UECBAgEEdAJQQIECBwSEAAOMTmJgIECBAgQIAAgVECzj0nIACc83M3AQIECBAgQIAAgVQCAkCqcSm2FLAiQIAAAQIECBDYKyAA7BVzPQECBAiMF1ABAQIECBwWEAAO07mRAAECBAgQIECgt4DzzgsIAOcN7UCAAAECBAgQIEAgjYAAkGZUCi0FrAgQIECAAAECBI4ICABH1NxDgAABAuMEnEyAAAECpwQEgFN8biZAgAABAgQIEOgl4Jw6AgJAHUe7ECBAgAABAgQIEEghIACkGJMiSwErAgQIECBAgACBowICwFE59xEgQIBAfwEnEiBAgMBpAQHgNKENCBAgQIAAAQIEWgvYv56AAFDP0k4ECBAgQIAAAQIEwgsIAOFHpMBSwIoAAQIECBAgQOCMgABwRs+9BAgQINBPwEkECBAgUEVAAKjCaBMCBAgQIECAAIFWAvatKyAA1PW0GwECBAgQIECAAIHQAgJA6PEorhSwIkCAAAECBAgQOCsgAJwVdD8BAgQItBdwAgECBAhUExAAqlHaiAABAgQIECBAoLaA/eoLCAD1Te1IgAABAgQIECBAIKyAABB2NAorBawIECBAgAABAgRqCAgANRTtQYAAAQLtBOxMgAABAlUFBICqnDYjQIAAAQIECBCoJWCfNgICQBtXuxIgQIAAAQIECBAIKSAAhByLokoBKwIECBAgQIAAgVoCAkAtSfsQIECAQH0BOxIgQIBAdQEBoDqpDQkQIECAAAECBM4KuL+dgADQztbOBAgQIECAAAECBMIJCADhRqKgUsCKAAECBAgQIECgpoAAUFPTXgQIECBQT8BOBAgQINBEQABowmpTAgQIECBAgACBowLuaysgALT1tTsBAgQIECBAgACBUAICQKhxKKYUsCJAgAABAgQIEKgtIADUFrUfAQIECJwXsAMBAgQINBMQAJrR2pgAAQIECBAgQGCvgOvbCwgA7Y2dQIAAAQIECBAgQCCMgAAQZhQKKQWsCBAgQIAAAQIEWggIAC1U7UmAAAECxwXcSYAAAQJNBQSAprw2J0CAAAECBAgQ2Crguj4CAkAfZ6cQIECAAAECBAgQCCEgAIQYgyJKASsCBAgQIECAAIFWAgJAK1n7EiBAgMB+AXcQIECAQHMBAaA5sQMIECBAgAABAgTuCfi8n4AA0M/aSQQIECBAgAABAgSGCwgAw0eggFLAigABAgQIECBAoKWAANBS194ECBAgsF3AlQQIECDQRSBGAPit375c/ujPvRh4BjwDnoGtz8Anv9LlL4lbh3zjq9+8/P63v+fFwDPgGTj9DKzyu+Q3Pvmdh1+rHz28xn7FCAA/97XL5Ze+6cXAM+AZ8AxsfQZefWXs3x4Pp7/66OPLL/7sr3kx8Ax4BjwDG5+Bn/nKNx5+e47/ihEAxjuoIISAIggQIECAAAECBFoLCACthe1PgAABAvcFXEGAAAEC3QQEgG7UDiJAgAABAgQIEHguYN1fQADob+5EAgQIECBAgAABAsMEBIBh9A4uBawIECBAgAABAgR6CAgAPZSdQYAAAQIvC/iEAAECBLoKCABduR1GgAABAgQIECDwTsD3MQICwBh3pxIgQIAAAQIECBAYIiAADGF3aClgRYAAAQIECBAg0EtAAOgl7RwCBAgQ+FDAOwQIECDQXUAA6E7uQAIECBAgQIAAAQLjBASAcfZOJkCAAAECBAgQINBdQADoTu7AUsCKAAECBAgQIECgp4AA0FPbWQQIECDwXsBPBAgQIDBEQAAYwu5QAgQIECBAgMC6AjofKyAAjPV3OgECBAgQIECAAIGuAgJAV26HlQJWBAgQIECAAAECvQUEgN7iziNAgACBy4UBAQIECAwTEACG0TuYAAECBAgQILCegI7HCwgA42egAgIECBAgQIAAAQLdBASAbtQOKgWsCBAgQIAAAQIERggIACPUnUmAAIGVBfROgAABAkMFBICh/A4nQIAAAQIECKwjoNMYAgJAjDmoggABAgQIECBAgEAXAQGgC7NDSgErAgQIECBAgACBUQICwCh55xIgQGBFAT0TIECAwHABAWD4CBRAgAABAgQIEJhfQIdxBASAOLNQCQECBAgQIECAAIHmAgJAc2IHlAJWBAgQIECAAAECIwUEgJH6ziZAgMBKAnolQIAAgRACAkCIMSiCAAECBAgQIDCvgM5iCYQIAD/47HL5px96MfAMeAY8A1ufgc9eB/jL5PVnl1c/+WcvBp4Bz4BnYOMz8NHn/xPgl/flMjwAPP4d9t3vv758+y8/95rewIw9556BWs/Av/5o/N8hr/73+5ev/c1vejHwDHgGPAMbn4GP/+O7D7+8H//t9+HbwK/hAWBg744mQIAAgV4CziFAgACBMAICQJhRKIQAAQIECBAgMJ+AjuIJCADxZqIiAgQIECBAgAABAs0EBIBmtDYuBawIECBAgAABAgQiCAgAEaagBgIECMwsoDcCBAgQCCUgAIQah2IIECBAgAABAvMI6CSmgAAQcy6qIkCAAAECBAgQINBEQABowmrTUsCKAAECBAgQIEAgioAAEGUS6iBAgMCMAnoiQIAAgXACAkC4kSiIAAECBAgQIJBfQAdxBQSAuLNRGdDpxTUAABAASURBVAECBAgQIECAAIHqAgJAdVIblgJWBAgQIECAAAECkQQEgEjTUAsBAgRmEtALAQIECIQUEABCjkVRBAgQIECAAIG8AiqPLSAAxJ6P6ggQIECAAAECBAhUFRAAqnLarBSwIkCAAAECBAgQiCYgAESbiHoIECAwg4AeCBAgQCCsgAAQdjQKI0CAAAECBAjkE1BxfAEBIP6MVEiAAAECBAgQIECgmoAAUI3SRqWAFQECBAgQIECAQEQBASDiVNREgACBzAJqJ0CAAIHQAgJA6PEojgABAgQIECCQR0ClOQQEgBxzUiUBAgQIECBAgACBKgICQBVGm5QCVgQIECBAgAABAlEFBICok1EXAQIEMgqomQABAgTCCwgA4UekQAIECBAgQIBAfAEV5hEQAPLMSqUECBAgQIAAAQIETgsIAKcJbVAKWBEgQIAAAQIECEQWEAAiT0dtBAgQyCSgVgIECBBIISAApBiTIgkQIECAAAECcQVUlktAAMg1L9USIECAAAECBAgQOCUgAJzic3MpYEWAAAECBAgQIBBdQACIPiH1ESBAIIOAGgkQIEAgjYAAkGZUCiVAgAABAgQIxBNQUT4BASDfzFRMgAABAgQIECBA4LCAAHCYzo2lgBUBAgQIECBAgEAGAQEgw5TUSIAAgcgCaiNAgACBVAICQKpxKZYAAQIECBAgEEdAJTkFBICcc1M1AQIECBAgQIAAgUMCAsAhNjeVAlYECBAgQIAAAQJZBASALJNSJwECBCIKqIkAAQIE0gkIAOlGpmACBAgQIECAwHgBFeQVEADyzk7lBAgQIECAAAECBHYLCAC7ydxQClgRIECAAAECBAhkEhAAMk1LrQQIEIgkoBYCBAgQSCkgAKQcm6IJECBAgAABAuMEnJxbQADIPT/VEyBAgAABAgQIENglIADs4nJxKWBFgAABAgQIECCQTUAAyDYx9RIgQCCCgBoIECBAIK2AAJB2dAonQIAAAQIECPQXcGJ+AQEg/wx1QIAAAQIECBAgQGCzgACwmcqFpYAVAQIECBAgQIBARgEBIOPU1EyAAIGRAs4mQIAAgdQCAkDq8SmeAAECBAgQINBPwElzCAgAc8xRFwQIECBAgAABAgQ2CQgAm5hcVApYESBAgAABAgQIZBUQALJOTt0ECBAYIeBMAgQIEEgvIACkH6EGCBAgQIAAAQLtBZwwj4AAMM8sdUKAAAECBAgQIEDgroAAcJfIBaWAFQECBAgQIECAQGYBASDz9NROgACBngLOIkCAAIEpBASAKcaoCQIECBAgQIBAOwE7zyUgAMw1T90QIECAAAECBAgQuCkgANzk8WEpYEWAAAECBAgQIJBdQADIPkH1EyBAoIeAMwgQIEBgGgEBYJpRaoQAAQIECBAgUF/AjvMJCADzzVRHBAgQIECAAAECBF4UEABepPFBKWBFgAABAgQIECAwg4AAMMMU9UCAAIGWAvYmQIAAgakEBICpxqkZAgQIECBAgEA9ATvNKSAAzDlXXREgQIAAAQIECBC4KiAAXGXxZilgRYAAAQIECBAgMIuAADDLJPVBgACBFgL2JECAAIHpBASA6UaqIQIECBAgQIDAeQE7zCsgAMw7W50RIECAAAECBAgQ+EBAAPiAxBulgBUBAgQIECBAgMBMAgLATNPUCwECBGoK2IsAAQIEphQQAKYcq6YIECBAgAABAscF3Dm3gAAw93x1R4AAAQIECBAgQKAQEAAKDotSwIoAAQIECBAgQGA2AQFgtonqhwABAjUE7EGAAAEC0woIANOOVmMECBAgQIAAgf0C7phfQACYf8Y6JECAAAECBAgQIPClgADwJYUfSgErAgQIECBAgACBGQUEgBmnqicCBAicEXAvAQIECEwtIABMPV7NESBAgAABAgS2C7hyDQEBYI0565IAAQIECBAgQIDAFwICwBcM/igFrAgQIECAAAECBGYVEABmnay+CBAgcETAPQQIECAwvYAAMP2INUiAAAECBAgQuC/ginUEBIB1Zq1TAgQIECBAgAABAhcBwEPwTMCSAAECBAgQIEBgZgEBYObp6o0AAQJ7BFxLgAABAksICABLjFmTBAgQIECAAIGXBXyyloAAsNa8dUuAAAECBAgQILC4gACw+ANQtm9FgAABAgQIECAwu4AAMPuE9UeAAIEtAq4hQIAAgWUEBIBlRq1RAgQIECBAgMCHAt5ZT0AAWG/mOiZAgAABAgQIEFhYQABYePhl61YECBAgQIAAAQIrCAgAK0xZjwQIELgl4DMCBAgQWEpAAFhq3JolQIAAAQIECLwX8NOaAgLAmnPXNQECBAgQIECAwKICAsCigy/btiJAgAABAgQIEFhFQABYZdL6JECAwDUB7xEgQIDAcgICwHIj1zABAgQIECBA4HJhsK6AALDu7HVOgAABAgQIECCwoIAAsODQy5atCBAgQIAAAQIEVhIQAFaatl4JECDwVMDPBAgQILCkgACw5Ng1TYAAAQIECKwsoPe1BQSAteevewIECBAgQIAAgcUEBIDFBl62a0WAAAECBAgQILCagACw2sT1S4AAgUcBLwIECBBYVkAAWHb0GidAgAABAgRWFNAzAQHAM0CAAAECBAgQIEBgIQEBYKFhl61aESBAgAABAgQIrCggAKw4dT0TILC2gO4JECBAYGkBAWDp8WueAAECBAgQWElArwQeBQSARwUvAgQIECBAgAABAosICACLDLps04oAAQIECBAgQGBVAQFg1cnrmwCBNQV0TYAAAQLLCwgAyz8CAAgQIECAAIEVBPRI4J2AAPBOwncCBAgQIECAAAECCwgIAAsMuWzRigABAgQIECBAYGUBAWDl6eudAIG1BHRLgAABAgQeBASABwRfBAgQIECAAIGZBfRG4KmAAPBUw88ECBAgQIAAAQIEJhcQACYfcNmeFQECBAgQIECAwOoCAsDqT4D+CRBYQ0CXBAgQIEDgrYAA8BbCNwIECBAgQIDAjAJ6IvBcQAB4LmJNgAABAgQIECBAYGIBAWDi4ZatWREgQIAAAQIECBC4XAQATwEBAgRmF9AfAQIECBB4IiAAPMHwIwECBAgQIEBgJgG9ELgmIABcU/EeAQIECBAgQIAAgUkFBIBJB1u2ZUWAAAECBAgQIEDgjYAA8MbBnwQIEJhTQFcECBAgQOCZgADwDMSSAAECBAgQIDCDgB4IvCQgALwk430CBAgQIECAAAECEwoIABMOtWzJigABAgQIECBAgMB7AQHgvYWfCBAgMJeAbggQIECAwBUBAeAKircIECBAgAABApkF1E7gloAAcEvHZwQIECBAgAABAgQmExAAJhto2Y4VAQIECBAgQIAAgVJAACg9rAgQIDCHgC4IECBAgMALAgLACzDeJkCAAAECBAhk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6AxeHmdFgAABAgQIECBAoK+AANDX22kECBB4I+BPAgQIECAwSEAAGATvWAIECBAgQGBNAV0TGC0gAIyegPMJECBAgAABAgQIdBQQADpil0dZESBAgAABAgQIEOgvIAD0N3ciAQKrC+ifAAECBAgMFBAABuI7mgABAgQIEFhLQLcEIggIABGmoAYCBAgQIECAAAECnQQEgE7Q5TFWBAgQIECAAAECBMYICABj3J1KgMCqAvomQIAAAQKDBQSAwQNwPAECBAgQILCGgC4JRBEQAKJMQh0ECBAgQIAAAQIEOggIAB2QyyOsCBAgQIAAAQIECIwTEADG2TuZAIHVBPRLgAABAgQCCAgAAYagBAIECBAgQGBuAd0RiCQgAESahloIECBAgAABAgQINBYQABoDl9tbESBAgAABAgQIEBgrIACM9Xc6AQKrCOiTAAECBAgEERAAggxCGQQIECBAgMCcAroiEE1AAIg2EfUQIECAAAECBAgQaCggADTELbe2IkCAAAECBAgQIDBeQAAYPwMVECAwu4D+CBAgQIBAIAEBINAwlEKAAAECBAjMJaAbAhEFBICIU1ETAQIECBAgQIAAgUYCAkAj2HJbKwIECBAgQIAAAQIxBASAGHNQBQECswroiwABAgQIBBMQAIINRDkECBAgQIDAHAK6IBBVQACIOhl1ESBAgAABAgQIEGggIAA0QC23tCJAgAABAgQIECAQR0AAiDMLlRAgMJuAfggQIECAQEABASDgUJREgAABAgQI5BZQPYHIAgJA5OmojQABAgQIECBAgEBlAQGgMmi5nRUBAgQIECBAgACBWAICQKx5qIYAgVkE9EGAAAECBIIKCABBB6MsAgQIECBAIKeAqglEFxAAok9IfQQIECBAgAABAgQqCggAFTHLrawIECBAgAABAgQIxBMQAOLNREUECGQXUD8BAgQIEAgsIAAEHo7SCBAgQIAAgVwCqiWQQUAAyDAlNRIgQIAAAQIECBCoJCAAVIIst7EiQIAAAQIECBAgEFNAAIg5F1URIJBVQN0ECBAgQCC4gAAQfEDKI0CAAAECBHIIqJJAFgEBIMuk1EmAAAECBAgQIECggoAAUAGx3MKKAAECBAgQIECAQFwBASDubFRGgEA2AfUSIECAAIEEAgJAgiEpkQABAgQIEIgtoDoCmQQEgEzTUisBAgQIECBAgACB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" alt="Microsoft" style="width: 64px; height: 64px; object-fit: contain;">
+        </div>
+        <div class="nav-buttons">
+            <button>Games</button>
+            <button>Apps</button>
+            <button>Entertainment</button>
+            <button>Search</button>
+            <button class="account-btn">Sign in</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="#"> Home</a> > 
+            <a href="#"> Games</a> > 
+            <a href="#"> Launchers</a> > 
+            <strong>Thuum Launcher</strong>
+        </div>
+
+        <!-- Product Header -->
+        <div class="product-header">
+            <!-- Product Image -->
+            <div class="product-image">
+                <img src="The Elder Scrolls Online Thuum.png" alt="Thuum Launcher - The Elder Scrolls Online">
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <h1>ðŸŽ® Thuum Launcher</h1>
+                
+                <div class="rating">
+                    <span class="stars">â˜…â˜…â˜…â˜…â˜…</span>
+                    <span>(0 ratings)</span>
+                    <span style="color: #ffc107;">Coming Soon</span>
+                </div>
+
+                <div class="price">FREE</div>
+
+                <div class="subscription-info">
+                    <strong>ðŸ’³ Subscription Required to Play</strong><br>
+                    App download is <strong>FREE</strong>, accessing games requires a subscription:
+                    <strong>$20/month + applicable taxes</strong>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn-get">ðŸŽ® Get</button>
+                    <button class="btn-share">ðŸ“¤ Share</button>
+                </div>
+
+                <div class="description">
+                    <h3>âœ¨ THUUM LAUNCHER</h3>
+                    <p><strong>Your Modern Game Discovery Platform</strong></p>
+                    <p style="margin-top: 1rem;">Thuum Launcher is a sleek, modern game launcher designed for PC gamers who want a unified, efficient way to discover and play their favorite games.</p>
+                    <p style="margin-top: 0.5rem;">With beautiful UI, powerful search, Microsoft account integration, and customizable settings, managing your game library has never been easier.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features">
+            <h3>âœ¨ Key Features</h3>
+            <ul>
+                <li>ðŸ“š Game Library Management - Organize your collection</li>
+                <li>ðŸ” Powerful Search - Find games instantly</li>
+                <li>ðŸ‘¤ Microsoft Account Integration - Secure sign-in</li>
+                <li>âš™ï¸ Customizable Settings - Personalize your experience</li>
+                <li>ðŸŒ™ Modern UI Design - Beautiful and responsive</li>
+                <li>ðŸš€ Quick Launch - One-click game access</li>
+                <li>ðŸ’³ $20/month subscription to access games</li>
+            </ul>
+        </div>
+
+        <!-- Screenshots Section -->
+        <div class="screenshots-section">
+            <h2>ðŸ“· Game Library Screenshots</h2>
+            <div class="screenshots-grid">
+                <div class="screenshot-item">
+                    <img src="The Elder Scrolls Online Thuum.png" alt="The Elder Scrolls Online">
+                    <div class="screenshot-label">The Elder Scrolls Online</div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="Starfield Thuum.png" alt="Starfield">
+                    <div class="screenshot-label">Starfield</div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="Halo Thuum.png" alt="Halo">
+                    <div class="screenshot-label">Halo: The Master Chief Collection</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Requirements -->
+        <div class="system-requirements">
+            <h3>ðŸ“‹ System Requirements</h3>
+            <div class="requirements-grid">
+                <div class="requirement-item">
+                    <strong>OS</strong>
+                    Windows 10 (Build 19041) or Windows 11
+                </div>
+                <div class="requirement-item">
+                    <strong>Processor</strong>
+                    Intel or AMD with 2+ cores
+                </div>
+                <div class="requirement-item">
+                    <strong>RAM</strong>
+                    2 GB minimum
+                </div>
+                <div class="requirement-item">
+                    <strong>Storage</strong>
+                    100 MB free disk space
+                </div>
+                <div class="requirement-item">
+                    <strong>Graphics</strong>
+                    DirectX 12 compatible
+                </div>
+                <div class="requirement-item">
+                    <strong>Internet</strong>
+                    Broadband required for online features
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Info -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+            <div>
+                <strong style="color: #0078d4;">Publisher</strong><br>
+                Thuum Development Team
+            </div>
+            <div>
+                <strong style="color: #0078d4;">Release Date</strong><br>
+                December 2026
+            </div>
+            <div>
+                <strong style="color: #0078d4;">Category</strong><br>
+                Games > Utilities
+            </div>
+            <div>
+                <strong style="color: #0078d4;">Size</strong><br>
+                ~250 MB
+            </div>
+            <div>
+                <strong style="color: #0078d4;">Subscription Cost</strong><br>
+                $20/month + taxes (Game Access)
+            </div>
+            <div>
+                <strong style="color: #0078d4;">Age Rating</strong><br>
+                PEGI 3 / ESRB E
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="reviews-section">
+            <h2>â­ Reviews</h2>
+            <p>No reviews yet. Be the first to review this app!</p>
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <div style="text-align: center; padding: 2rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                    <div style="font-size: 1.3rem; margin-bottom: 0.5rem;">ðŸŽ® Coming Soon!</div>
+                    <div style="color: #ffc107;">â˜…â˜…â˜…â˜…â˜…</div>
+                    <div style="margin-top: 1rem; font-style: italic;">
+                        "Be the first to review Thuum Launcher once it's available on the Microsoft Store!"
+                    </div>
+                    <div style="margin-top: 0.5rem; color: #888; font-size: 0.85rem;">
+                        Review date: Coming December 2026
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; margin-bottom: 2rem; text-align: left;">
+                <div>
+                    <strong style="color: #0078d4; display: block; margin-bottom: 0.5rem;">Microsoft Store</strong>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Home</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Games</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Apps</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Entertainment</a>
+                </div>
+                <div>
+                    <strong style="color: #0078d4; display: block; margin-bottom: 0.5rem;">Support</strong>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Help & Support</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Contact Us</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Report a Problem</a>
+                </div>
+                <div>
+                    <strong style="color: #0078d4; display: block; margin-bottom: 0.5rem;">Developer</strong>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Publish with Us</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Developer Account</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Submit App</a>
+                </div>
+                <div>
+                    <strong style="color: #0078d4; display: block; margin-bottom: 0.5rem;">Company</strong>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">About Microsoft</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Privacy</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Terms of Use</a>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                Â© 2026 Microsoft. All rights reserved. | 
+                <a href="#" style="color: #0078d4; text-decoration: none;">Privacy & Cookies</a> | 
+                <a href="#" style="color: #0078d4; text-decoration: none;">Terms of Use</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+

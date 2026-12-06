@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ThuumLauncher.LoginWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Microsoft Thuum - Login"
+    Width="450"
+    Height="500"
+    Background="#1E1E1E"
+    WindowStartupLocation="CenterScreen"
+    ShowInTaskbar="True"
+    ResizeMode="NoResize">
+
+    <Grid Background="#1E1E1E">
+        <StackPanel VerticalAlignment="Center" Margin="40">
+            <!-- Microsoft Logo -->
+            <TextBlock 
+                Text="🐉 Microsoft Thuum" 
+                FontSize="28"
+                FontWeight="Bold"
+                Foreground="#00C7FF"
+                TextAlignment="Center"
+                Margin="0,0,0,32"/>
+
+            <!-- Welcome Text -->
+            <TextBlock 
+                Text="Sign in to your Microsoft Account" 
+                FontSize="14"
+                Foreground="#CCCCCC"
+                TextAlignment="Center"
+                Margin="0,0,0,48"
+                TextWrapping="Wrap"/>
+
+            <!-- Microsoft Sign-In Button -->
+            <Button 
+                x:Name="LoginButton"
+                Content="Sign in with Microsoft"
+                Click="LoginButton_Click"
+                Background="#0E639C"
+                Foreground="White"
+                Padding="12,16"
+                FontSize="14"
+                FontWeight="Bold"
+                Margin="0,0,0,16"
+                BorderThickness="0"
+                Cursor="Hand"/>
+
+            <!-- Status Message -->
+            <TextBlock 
+                x:Name="StatusText"
+                Text="" 
+                FontSize="11"
+                Foreground="#FF6B6B"
+                TextAlignment="Center"
+                TextWrapping="Wrap"
+                Margin="0,0,0,24"/>
+
+            <!-- Help Links -->
+            <TextBlock 
+                FontSize="11"
+                TextAlignment="Center"
+                Foreground="#858585">
+                Don't have a Microsoft Account? 
+                <Hyperlink 
+                    Foreground="#00C7FF"
+                    RequestNavigate="Hyperlink_RequestNavigate"
+                    NavigateUri="https://signup.live.com">
+                    Create one
+                </Hyperlink>
+            </TextBlock>
+
+            <TextBlock 
+                FontSize="11"
+                TextAlignment="Center"
+                Foreground="#858585"
+                Margin="0,8,0,0">
+                <Hyperlink 
+                    Foreground="#00C7FF"
+                    RequestNavigate="Hyperlink_RequestNavigate"
+                    NavigateUri="https://account.live.com/password/reset">
+                    Forgot password?
+                </Hyperlink>
+            </TextBlock>
+        </StackPanel>
+
+        <!-- Loading Indicator -->
+        <StackPanel 
+            x:Name="LoadingPanel"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            Visibility="Collapsed">
+            <TextBlock 
+                Text="Signing in..." 
+                FontSize="14"
+                Foreground="#CCCCCC"
+                TextAlignment="Center"
+                Margin="0,0,0,16"/>
+            <ProgressBar 
+                Width="200"
+                Height="4"
+                Background="#2D2D30"
+                Foreground="#00C7FF"
+                IsIndeterminate="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

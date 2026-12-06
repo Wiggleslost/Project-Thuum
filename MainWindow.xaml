@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ThuumLauncher.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Microsoft Thuum - Game Launcher"
+    Width="1200"
+    Height="700"
+    Background="#1E1E1E">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="48" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Title Bar -->
+        <Border Background="#2D2D30" Grid.Row="0">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto" />
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="Auto" />
+                </Grid.ColumnDefinitions>
+                
+                <!-- Dragon Logo Image -->
+                <Image Source="pack://application:,,,/Assets/Thuum_Dragon_Logo.png" 
+                       Width="40"
+                       Height="40"
+                       Margin="8,4,12,4"
+                       VerticalAlignment="Center"
+                       Stretch="UniformToFill"/>
+                
+                <TextBlock Grid.Column="1"
+                           Text="Microsoft Thuum - Game Launcher" 
+                           FontSize="16"
+                           FontWeight="Bold"
+                           VerticalAlignment="Center" 
+                           Foreground="#CCCCCC"
+                           Margin="0,8,12,8"/>
+                
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                    <TextBlock x:Name="UserDisplayName" 
+                              Text="Guest" 
+                              FontSize="12"
+                              Foreground="#858585"
+                              VerticalAlignment="Center"
+                              Margin="0,0,12,0"/>
+                    <Button x:Name="AccountButton" 
+                           Content="Sign In"
+                           Click="AccountButton_Click"
+                           Background="#0E639C"
+                           Foreground="White"
+                           Padding="12,6"
+                           FontSize="11"
+                           BorderThickness="0"
+                           Cursor="Hand"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="350" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Left Panel: Game List -->
+            <Border Background="#252526" Grid.Column="0">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <TextBlock Text="Your Games" FontSize="14" FontWeight="Bold" Foreground="#CCCCCC" Margin="16"/>
+
+                    <TextBox x:Name="SearchBox" 
+                            Grid.Row="1"
+                            Margin="16,0,16,16"
+                            Padding="8,6"
+                            Background="#3C3C3C"
+                            Foreground="#CCCCCC"
+                            TextChanged="SearchBox_TextChanged"/>
+
+                    <ListBox x:Name="GameListView"
+                            Grid.Row="2"
+                            Background="#252526"
+                            Foreground="#CCCCCC"
+                            Margin="8"
+                            SelectionChanged="GameListView_SelectionChanged">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Border Background="#2D2D30" Margin="0,4,0,4" CornerRadius="2">
+                                    <StackPanel Margin="8">
+                                        <TextBlock Text="{Binding Title}" 
+                                                 FontWeight="Bold" 
+                                                 Foreground="#CCCCCC"/>
+                                        <TextBlock Text="{Binding Developer}" 
+                                                 FontSize="12" 
+                                                 Foreground="#858585"
+                                                 Margin="0,2,0,0"/>
+                                        <TextBlock Text="{Binding Genre}" 
+                                                 FontSize="11" 
+                                                 Foreground="#6A6A6A"
+                                                 Margin="0,2,0,0"/>
+                                    </StackPanel>
+                                </Border>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+
+                    <Button Grid.Row="3" 
+                           Content="Settings" 
+                           Click="SettingsButton_Click"
+                           Margin="8"
+                           Padding="8"
+                           Background="#0E639C"
+                           Foreground="White"
+                           BorderThickness="0"/>
+                </Grid>
+            </Border>
+
+            <!-- Center Panel: Game Details & Launch -->
+            <StackPanel Grid.Column="1" Background="#1E1E1E" VerticalAlignment="Stretch">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel>
+                        <!-- Game Cover/Dragon Banner -->
+                        <Border Background="#0A0E27" Margin="0,0,0,16" Height="220" BorderBrush="#00C7FF" BorderThickness="2">
+                            <Grid>
+                                <!-- Default Dragon Logo -->
+                                <Image x:Name="DefaultDragonImage"
+                                       Source="pack://application:,,,/Assets/ThuumDragonCover.png" 
+                                       Stretch="UniformToFill"/>
+                                
+                                <!-- Game Cover Image -->
+                                <Image x:Name="GameCoverImage"
+                                       Stretch="UniformToFill"
+                                       Visibility="Collapsed"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Game Details Section -->
+                        <StackPanel Margin="32,0,32,16">
+                            <TextBlock x:Name="GameTitle" 
+                                      Text="Select a game to view details" 
+                                      FontSize="24"
+                                      FontWeight="Bold"
+                                      Foreground="#CCCCCC"
+                                      Margin="0,0,0,16"
+                                      TextWrapping="Wrap"/>
+                            
+                            <TextBlock x:Name="GameDeveloper" 
+                                      Text="" 
+                                      FontSize="14"
+                                      Foreground="#858585"
+                                      Margin="0,0,0,8"/>
+                            
+                            <TextBlock x:Name="GameDescription" 
+                                      Text="" 
+                                      FontSize="12"
+                                      TextWrapping="Wrap"
+                                      Foreground="#A0A0A0"
+                                      Margin="0,0,0,16"/>
+                            
+                            <StackPanel Margin="0,0,0,16">
+                                <TextBlock x:Name="GameGenre" Text="" FontSize="11" Foreground="#6A6A6A"/>
+                                <TextBlock x:Name="GameReleaseDate" Text="" FontSize="11" Foreground="#6A6A6A" Margin="0,4,0,0"/>
+                                <TextBlock x:Name="GamePrice" Text="" FontSize="12" Foreground="#00C7FF" Margin="0,8,0,0" FontWeight="Bold"/>
+                            </StackPanel>
+
+                            <!-- Action Buttons Section -->
+                            <StackPanel Orientation="Horizontal" Margin="0,0,0,16">
+                                <!-- Play Button (for installed games) -->
+                                <Button x:Name="PlayButton" 
+                                       Content="▶ Play" 
+                                       Click="PlayButton_Click"
+                                       Width="120"
+                                       Background="#00B050"
+                                       Foreground="White"
+                                       BorderThickness="0"
+                                       Padding="12,10"
+                                       FontWeight="Bold"
+                                       IsEnabled="False"
+                                       Visibility="Collapsed"
+                                       Margin="0,0,8,0"/>
+
+                                <!-- Launch/Install Button (fallback) -->
+                                <Button x:Name="LaunchButton" 
+                                       Content="📦 Install" 
+                                       Click="LaunchButton_Click"
+                                       Width="120"
+                                       Background="#0E639C"
+                                       Foreground="White"
+                                       BorderThickness="0"
+                                       Padding="12,10"
+                                       IsEnabled="False"
+                                       Visibility="Collapsed"/>
+                            </StackPanel>
+
+                            <!-- Purchase Section (shown when not installed) -->
+                            <StackPanel x:Name="PurchaseSection" Visibility="Collapsed" Margin="0,0,0,0">
+                                <TextBlock Text="📦 Get This Game" FontSize="12" FontWeight="Bold" Foreground="#CCCCCC" Margin="0,0,0,12"/>
+                                
+                                <!-- Microsoft Store Purchase Button -->
+                                <Button x:Name="BuyButton" 
+                                       Content="💳 Buy on Store" 
+                                       Click="BuyButton_Click"
+                                       HorizontalAlignment="Left"
+                                       Background="#107C10"
+                                       Foreground="White"
+                                       BorderThickness="0"
+                                       Padding="16,10"
+                                       Margin="0,0,0,8"
+                                       Visibility="Collapsed"/>
+
+                                <!-- Free Game Info -->
+                                <TextBlock x:Name="FreeGameText" 
+                                         Text="✓ This game is free to play!" 
+                                         FontSize="11"
+                                         Foreground="#6AA84F"
+                                         Visibility="Collapsed"
+                                         Margin="0,0,0,8"/>
+                            </StackPanel>
+                        </StackPanel>
+                    </StackPanel>
+                </ScrollViewer>
+            </StackPanel>
+
+            <!-- Right Panel: Settings & Info -->
+            <Border x:Name="SettingsPanel" 
+                   Grid.Column="2" 
+                   Background="#252526"
+                   Visibility="Collapsed">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="16">
+                        <TextBlock Text="Settings" FontSize="14" FontWeight="Bold" Foreground="#CCCCCC" Margin="0,0,0,16"/>
+                        
+                        <TextBlock Text="Appearance" FontWeight="Bold" Foreground="#CCCCCC" Margin="0,0,0,8"/>
+                        <CheckBox Content="Dark Mode" Foreground="#CCCCCC" Margin="0,0,0,16"/>
+
+                        <TextBlock Text="Controller Settings" FontWeight="Bold" Foreground="#CCCCCC" Margin="0,0,0,8"/>
+                        <CheckBox x:Name="EnableControllerCheckbox" 
+                                 Content="Enable Gamepad Support" 
+                                 Foreground="#CCCCCC" 
+                                 Margin="0,0,0,8"
+                                 IsChecked="True"
+                                 Checked="EnableControllerCheckbox_Checked"
+                                 Unchecked="EnableControllerCheckbox_Unchecked"/>
+                        
+                        <TextBlock x:Name="ControllerStatusText" 
+                                  Text="Status: No controller connected" 
+                                  FontSize="11" 
+                                  Foreground="#858585"
+                                  Margin="0,0,0,8"/>
+                        
+                        <TextBlock Text="Controls:" FontSize="10" FontWeight="Bold" Foreground="#CCCCCC" Margin="0,8,0,8"/>
+                        <TextBlock Text="D-Pad Up/Down: Navigate games" FontSize="10" Foreground="#A0A0A0" Margin="0,2,0,0"/>
+                        <TextBlock Text="D-Pad Left/Right: Scroll details" FontSize="10" Foreground="#A0A0A0" Margin="0,2,0,0"/>
+                        <TextBlock Text="A Button: Launch/Select game" FontSize="10" Foreground="#A0A0A0" Margin="0,2,0,0"/>
+                        <TextBlock Text="B Button: Back/Close" FontSize="10" Foreground="#A0A0A0" Margin="0,2,0,0"/>
+                        <TextBlock Text="Start: Toggle settings" FontSize="10" Foreground="#A0A0A0" Margin="0,2,0,0"/>
+                        
+                        <CheckBox x:Name="VibrateCheckbox" 
+                                 Content="Vibration Feedback" 
+                                 Foreground="#CCCCCC" 
+                                 Margin="0,16,0,16"
+                                 IsChecked="True"
+                                 Unchecked="VibrateCheckbox_Unchecked"
+                                 Checked="VibrateCheckbox_Checked"/>
+
+                        <TextBlock Text="Games Library" FontWeight="Bold" Foreground="#CCCCCC" Margin="0,0,0,8"/>
+                        <Button Content="Browse for Games" Margin="0,0,0,4" Background="#0E639C" Foreground="White" BorderThickness="0" Padding="8"/>
+                        <Button Content="Clear Cache" Margin="0,0,0,16" Background="#0E639C" Foreground="White" BorderThickness="0" Padding="8"/>
+
+                        <TextBlock Text="About" FontWeight="Bold" Foreground="#CCCCCC" Margin="0,0,0,8"/>
+                        <TextBlock Text="Microsoft Thuum v1.0.0" 
+                                 FontSize="11"
+                                 Foreground="#858585"
+                                 Margin="0,0,0,4"/>
+                        <TextBlock Text="A modern game launcher for PC with gamepad support" 
+                                 FontSize="11"
+                                 TextWrapping="Wrap"
+                                 Foreground="#6A6A6A"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

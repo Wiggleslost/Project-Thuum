@@ -1,0 +1,11 @@
+[build]
+  publish = "netlify-deploy-folder"
+  command = "echo 'Static site - no build needed'"
+
+[context.production]
+  publish = "netlify-deploy-folder"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

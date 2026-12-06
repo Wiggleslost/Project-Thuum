@@ -1,0 +1,188 @@
+================================================================================
+THUUM LAUNCHER - MICROSOFT STORE URL CLARIFICATION
+================================================================================
+
+QUESTION:
+"Will the Store Page link change from 9N4L5R87RZ1T to thuum-launcher?"
+
+ANSWER:
+No. Your primary URL never changes. Here's how it works:
+
+================================================================================
+YOUR URLS
+================================================================================
+
+PRIMARY URL (PERMANENT - USE THIS):
+  https://apps.microsoft.com/detail/9N4L5R87RZ1T
+
+✅ Always works
+✅ Never changes
+✅ Works in all regions
+✅ What to share publicly
+
+
+ALTERNATIVE URL (CONVENIENCE - OPTIONAL):
+  https://apps.microsoft.com/thuum-launcher
+
+✅ Also works (redirects to primary)
+✅ Shorter/friendlier
+❌ NOT guaranteed permanent
+❌ Could break if you rename app
+
+
+================================================================================
+WHICH URL TO SHARE?
+================================================================================
+
+FOR OFFICIAL SHARING:
+👉 https://apps.microsoft.com/detail/9N4L5R87RZ1T
+
+- Email campaigns
+- Social media
+- Websites
+- Marketing materials
+- Game forums
+- Communities
+
+This URL is guaranteed to work forever.
+
+
+FOR CONVENIENCE:
+👉 https://apps.microsoft.com/thuum-launcher
+
+- May work, but not guaranteed
+- Redirects to primary URL
+- Could break if renamed
+- Use with caution
+
+
+================================================================================
+THE SHORT VERSION
+================================================================================
+
+Your permanent Store URL:
+  https://apps.microsoft.com/detail/9N4L5R87RZ1T
+
+This URL NEVER changes.
+This URL always works.
+Share this URL with everyone.
+
+The "thuum-launcher" version:
+- May exist as a convenience alias
+- Redirects to your primary URL
+- Not guaranteed to be permanent
+- Fine for internal use, but risky for marketing
+
+
+================================================================================
+AFTER APP APPROVAL
+================================================================================
+
+When Microsoft approves your app:
+
+1. Your store page goes LIVE at:
+   https://apps.microsoft.com/detail/9N4L5R87RZ1T
+
+2. Users can visit and download your app
+
+3. You can share this URL publicly
+
+4. The URL works forever (even if you rename the app)
+
+
+================================================================================
+RECOMMENDATION
+================================================================================
+
+✅ USE THIS FOR ALL PUBLIC SHARING:
+   https://apps.microsoft.com/detail/9N4L5R87RZ1T
+
+   Why?
+   - Permanent
+   - Reliable
+   - Works everywhere
+   - Professional
+
+
+================================================================================
+TECHNICAL DETAILS (For Reference)
+================================================================================
+
+URL Type 1 - ID-Based (Your Primary):
+  https://apps.microsoft.com/detail/[APP-ID]
+  
+  Format: apps.microsoft.com/detail/9N4L5R87RZ1T
+  Permanent: YES ✅
+  Recommended: YES ✅
+
+URL Type 2 - Slug-Based (Auto-Generated):
+  https://apps.microsoft.com/[app-name-slug]
+  
+  Format: apps.microsoft.com/thuum-launcher
+  Permanent: NO ⚠️
+  Recommended: NO ⚠️
+
+URL Type 3 - Legacy Store (Old Format):
+  https://www.microsoft.com/store/apps/[APP-ID]
+  
+  Format: www.microsoft.com/store/apps/9N4L5R87RZ1T
+  Status: DEPRECATED (redirects to new format)
+  Recommended: NO ❌
+
+
+================================================================================
+IN PRACTICE
+================================================================================
+
+Both URLs work because:
+  
+  https://apps.microsoft.com/thuum-launcher
+              ↓
+              (redirects to)
+              ↓
+  https://apps.microsoft.com/detail/9N4L5R87RZ1T
+              ↓
+              (displays your app store page)
+
+But the primary URL is the only one guaranteed permanent.
+
+
+================================================================================
+SUMMARY
+================================================================================
+
+Question:   Will the URL change to thuum-launcher?
+Answer:     No. Your primary URL never changes.
+
+Your URL:   https://apps.microsoft.com/detail/9N4L5R87RZ1T
+Permanent:  YES - Forever
+Share With: Everyone
+Reliability: 100% Guaranteed
+
+Alternative slug URL may exist but:
+- Not guaranteed
+- May redirect
+- Could break
+- Not recommended for official marketing
+
+
+================================================================================
+ACTION ITEM
+================================================================================
+
+Save this URL and use it for all Thuum Launcher sharing:
+
+👉 https://apps.microsoft.com/detail/9N4L5R87RZ1T 👈
+
+This is your official Microsoft Store URL.
+Share it with confidence - it will never break!
+
+
+================================================================================
+MORE INFORMATION
+================================================================================
+
+See: STORE_URL_EXPLANATION.md (for full technical details)
+Repo: C:\Users\blueg\ThuumLauncher\
+
+================================================================================

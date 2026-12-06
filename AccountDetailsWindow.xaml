@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ThuumLauncher.AccountDetailsWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Account Details"
+    Width="500"
+    Height="600"
+    Background="#1E1E1E"
+    WindowStartupLocation="CenterOwner"
+    ShowInTaskbar="False"
+    ResizeMode="NoResize">
+
+    <Grid Background="#1E1E1E">
+        <StackPanel VerticalAlignment="Top" Margin="30">
+            <!-- Header -->
+            <TextBlock 
+                Text="🐉 Microsoft Account Details" 
+                FontSize="20"
+                FontWeight="Bold"
+                Foreground="#00C7FF"
+                TextAlignment="Center"
+                Margin="0,0,0,30"/>
+
+            <!-- Profile Section -->
+            <Border Background="#252526" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <!-- Avatar -->
+                    <Image 
+                        x:Name="ProfileImage"
+                        Width="120"
+                        Height="120"
+                        HorizontalAlignment="Center"
+                        Margin="0,0,0,16"
+                        Stretch="UniformToFill"/>
+
+                    <!-- Display Name -->
+                    <TextBlock 
+                        Text="Display Name" 
+                        FontSize="11"
+                        Foreground="#858585"
+                        Margin="0,0,0,4"/>
+                    <TextBlock 
+                        x:Name="DisplayNameText"
+                        Text="Loading..." 
+                        FontSize="14"
+                        FontWeight="Bold"
+                        Foreground="#CCCCCC"
+                        Margin="0,0,0,16"
+                        TextWrapping="Wrap"/>
+
+                    <!-- Full Name -->
+                    <TextBlock 
+                        Text="Full Name" 
+                        FontSize="11"
+                        Foreground="#858585"
+                        Margin="0,0,0,4"/>
+                    <TextBlock 
+                        x:Name="FullNameText"
+                        Text="Not available" 
+                        FontSize="12"
+                        Foreground="#CCCCCC"
+                        Margin="0,0,0,16"
+                        TextWrapping="Wrap"/>
+
+                    <!-- Email -->
+                    <TextBlock 
+                        Text="Email Address" 
+                        FontSize="11"
+                        Foreground="#858585"
+                        Margin="0,0,0,4"/>
+                    <TextBlock 
+                        x:Name="EmailText"
+                        Text="user@example.com" 
+                        FontSize="12"
+                        Foreground="#00C7FF"
+                        Margin="0,0,0,16"
+                        TextWrapping="Wrap"/>
+
+                    <!-- User ID -->
+                    <TextBlock 
+                        Text="User ID" 
+                        FontSize="11"
+                        Foreground="#858585"
+                        Margin="0,0,0,4"/>
+                    <TextBlock 
+                        x:Name="UserIdText"
+                        Text="Not available" 
+                        FontSize="11"
+                        Foreground="#858585"
+                        Margin="0,0,0,16"
+                        TextWrapping="Wrap"
+                        FontFamily="Courier New"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Professional Info Section -->
+            <Border Background="#252526" Padding="20" Margin="0,0,0,20">
+                <StackPanel>
+                    <TextBlock 
+                        Text="Professional Information" 
+                        FontSize="12"
+                        FontWeight="Bold"
+                        Foreground="#CCCCCC"
+                        Margin="0,0,0,16"/>
+
+                    <!-- Job Title -->
+                    <TextBlock 
+                        Text="Job Title" 
+                        FontSize="11"
+                        Foreground="#858585"
+                        Margin="0,0,0,4"/>
+                    <TextBlock 
+                        x:Name="JobTitleText"
+                        Text="Not specified" 
+                        FontSize="12"
+                        Foreground="#CCCCCC"
+                        Margin="0,0,0,12"/>
+
+                    <!-- Office Location -->
+                    <TextBlock 
+                        Text="Office Location" 
+                        FontSize="11"
+                        Foreground="#858585"
+                        Margin="0,0,0,4"/>
+                    <TextBlock 
+                        x:Name="OfficeLocationText"
+                        Text="Not specified" 
+                        FontSize="12"
+                        Foreground="#CCCCCC"
+                        Margin="0,0,0,12"/>
+
+                    <!-- Mobile Phone -->
+                    <TextBlock 
+                        Text="Mobile Phone" 
+                        FontSize="11"
+                        Foreground="#858585"
+                        Margin="0,0,0,4"/>
+                    <TextBlock 
+                        x:Name="MobilePhoneText"
+                        Text="Not specified" 
+                        FontSize="12"
+                        Foreground="#CCCCCC"
+                        Margin="0,0,0,12"/>
+
+                    <!-- Login Time -->
+                    <TextBlock 
+                        Text="Logged In" 
+                        FontSize="11"
+                        Foreground="#858585"
+                        Margin="0,0,0,4"/>
+                    <TextBlock 
+                        x:Name="LoginTimeText"
+                        Text="Just now" 
+                        FontSize="12"
+                        Foreground="#CCCCCC"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Close Button -->
+            <Button 
+                x:Name="CloseButton"
+                Content="Close"
+                Click="CloseButton_Click"
+                Background="#0E639C"
+                Foreground="White"
+                Padding="12,10"
+                FontSize="12"
+                FontWeight="Bold"
+                BorderThickness="0"
+                Cursor="Hand"/>
+        </StackPanel>
+    </Grid>
+</Window>

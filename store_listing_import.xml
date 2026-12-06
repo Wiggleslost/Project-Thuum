@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<StoreAssociationFile>
+  <PublisherIdentity>
+    <PublisherID>ThuumDevelopment</PublisherID>
+  </PublisherIdentity>
+  <Product Release="1.0.0.0">
+    <Markets>
+      <Market>en-us</Market>
+    </Markets>
+    <Description>
+      <ShortDescription>Your ultimate game launcher for PC gaming excellence</ShortDescription>
+      <LongDescription>Thuum Launcher is the ultimate centralized game launcher designed for serious PC gamers. Seamlessly manage your entire game library across The Elder Scrolls Online, Starfield, Halo, and beyond. Features intelligent game organization, advanced search and filtering, quick-access favorite management, and one-click game launching from your desktop.
+
+FEATURES:
+• Centralized Game Library Management – Organize all your games in one powerful hub
+• Advanced Search &amp; Filtering – Find your favorite games instantly with smart search
+• Quick-Access Favorites – Pin your most-played games for instant access
+• One-Click Game Launcher – Launch your favorite games directly from the app
+• Real-Time Game Status Monitoring – See which friends are playing now
+• Customizable User Profiles – Manage multiple gaming accounts seamlessly
+• Modern Windows 11 UI – Sleek, responsive interface optimized for Windows PC
+• Fast Performance – Lightweight design with minimal system impact
+• Game Achievement Tracking – Track your progress across multiple games
+• Community Integration – Connect with other gamers and share achievements
+
+Perfect for players who want a unified gaming experience without the complexity of multiple launchers.
+
+SYSTEM REQUIREMENTS:
+Minimum: Windows 10 Build 22621 or later, 4GB RAM, 100MB available disk space
+Recommended: Windows 11 or later, 8GB RAM, 500MB available disk space
+
+Supported Games: The Elder Scrolls Online, Starfield, Halo, and many more!</LongDescription>
+      <Features>
+        <Feature>Centralized Game Library Management</Feature>
+        <Feature>Advanced Search &amp; Filtering</Feature>
+        <Feature>Quick-Access Favorites</Feature>
+        <Feature>One-Click Game Launcher</Feature>
+        <Feature>Real-Time Game Status Monitoring</Feature>
+      </Features>
+    </Description>
+    <SystemRequirements>
+      <Minimum>
+        <OSVersion>Windows 10 Build 22621 or later</OSVersion>
+        <ProcessorType>Intel Core i5 or equivalent</ProcessorType>
+        <Memory>4 GB</Memory>
+        <Display>1024x768 or higher</Display>
+        <Storage>100 MB available disk space</Storage>
+      </Minimum>
+      <Recommended>
+        <OSVersion>Windows 11 or later</OSVersion>
+        <ProcessorType>Intel Core i7 or equivalent</ProcessorType>
+        <Memory>8 GB or more</Memory>
+        <Display>1920x1080 or higher</Display>
+        <Storage>500 MB available disk space</Storage>
+      </Recommended>
+    </SystemRequirements>
+  </Product>
+</StoreAssociationFile>

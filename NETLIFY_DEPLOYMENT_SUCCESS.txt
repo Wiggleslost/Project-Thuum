@@ -1,0 +1,47 @@
+﻿=== THUUM LAUNCHER MICROSOFT STORE PREVIEW - DEPLOYMENT INFORMATION ===
+
+LIVE URL (with password protection):
+https://chimerical-creponne-23e3d4.netlify.app
+
+PASSWORD:
+My-Drop-Site
+
+DEPLOYMENT DETAILS:
+- Deployed on: 2026-12-03 16:09:07
+- Deployment ID: chimerical-creponne-23e3d4
+- Status: LIVE and publicly accessible
+- Main Image: Thuum app cover.png (Dragon design) - DISPLAYING CORRECTLY ✓
+
+CONTENTS:
+✓ Microsoft Store style layout
+✓ Dragon emoji icon in title
+✓ Beautiful gradient hero background with Thuum Launcher logo
+✓ Pricing: FREE download + \/month + taxes for game access
+✓ Full feature list
+✓ System requirements
+✓ Professional Store listing
+
+NETLIFY ACCOUNT DETAILS:
+Email: thuumlauncher2026@gmail.com
+(Account creation in progress - email verification may be needed)
+
+HOW TO ACCESS:
+1. Visit: https://chimerical-creponne-23e3d4.netlify.app
+2. When prompted for password, enter: My-Drop-Site
+3. Preview will display your complete Store listing
+
+HOW TO CLAIM THE SITE (FOR PERMANENT HOSTING):
+1. Create a Netlify account (free) at app.netlify.com
+2. Go to: https://app.netlify.com/drop/chimerical-creponne-23e3d4
+3. Click "Claim this site"
+4. Verify your email and complete the process
+5. Site will be permanently hosted on your Netlify account
+
+CURRENT STATUS:
+✓ Site deployed and live
+✓ Image displaying correctly  
+✓ Public preview accessible with password
+⏳ Claiming process in progress
+
+NOTE: Free Netlify Drop sites typically remain live for 1 hour without claiming.
+Once claimed, your site will stay live indefinitely (no cost, no credit card required).

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window
+    x:Class="ThuumLauncher.LoginWindowNew"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Title="Microsoft Thuum - Login"
+    Width="600"
+    Height="500"
+    Background="#1E1E1E"
+    WindowStyle="None"
+    ShowInTaskbar="True"
+    ResizeMode="NoResize">
+
+    <Grid Background="#1E1E1E">
+        <StackPanel VerticalAlignment="Center" Margin="40">
+            <!-- Microsoft Logo -->
+            <TextBlock 
+                Text="🐉 Microsoft Thuum" 
+                FontSize="28"
+                FontWeight="Bold"
+                Foreground="#00C7FF"
+                TextAlignment="Center"
+                Margin="0,0,0,32"/>
+
+            <!-- Welcome Text -->
+            <TextBlock 
+                Text="Sign in with your Microsoft Account" 
+                FontSize="14"
+                Foreground="#CCCCCC"
+                TextAlignment="Center"
+                Margin="0,0,0,48"
+                TextWrapping="Wrap"/>
+
+            <!-- Microsoft Login Button -->
+            <Button 
+                x:Name="MicrosoftLoginButton"
+                Content="🔐 Sign in with Microsoft"
+                Click="MicrosoftLoginButton_Click"
+                Background="#0078D4"
+                Foreground="White"
+                Padding="12,16"
+                FontSize="14"
+                FontWeight="Bold"
+                Margin="0,0,0,32"
+                BorderThickness="0"
+                Cursor="Hand"/>
+
+            <Separator Background="#2D2D30" Margin="0,16"/>
+
+            <!-- Alternative Email/Password Login -->
+            <TextBlock 
+                Text="Or use test account" 
+                FontSize="11"
+                Foreground="#858585"
+                TextAlignment="Center"
+                Margin="0,16,0,16"/>
+
+            <!-- Email Input -->
+            <TextBlock 
+                Text="Email Address" 
+                FontSize="12"
+                FontWeight="Bold"
+                Foreground="#CCCCCC"
+                Margin="0,0,0,8"/>
+            <TextBox 
+                x:Name="EmailTextBox"
+                Background="#2D2D30"
+                Foreground="#CCCCCC"
+                Padding="12,10"
+                FontSize="12"
+                Margin="0,0,0,16"
+                Text="testuser@test.local"
+                BorderBrush="#3E3E42"
+                BorderThickness="1"/>
+
+            <!-- Password Input -->
+            <TextBlock 
+                Text="Password" 
+                FontSize="12"
+                FontWeight="Bold"
+                Foreground="#CCCCCC"
+                Margin="0,0,0,8"/>
+            <PasswordBox 
+                x:Name="PasswordBox"
+                Background="#2D2D30"
+                Foreground="#CCCCCC"
+                Padding="12,10"
+                FontSize="12"
+                Margin="0,0,0,16"
+                BorderBrush="#3E3E42"
+                BorderThickness="1"/>
+
+            <!-- Remember Me -->
+            <CheckBox 
+                x:Name="RememberMeCheckbox"
+                Content="Remember me"
+                Foreground="#858585"
+                Margin="0,0,0,24"
+                IsChecked="True"/>
+
+            <!-- Test Login Button -->
+            <Button 
+                x:Name="LoginButton"
+                Content="Sign In with Test Account"
+                Click="LoginButton_Click"
+                Background="#0E639C"
+                Foreground="White"
+                Padding="12,12"
+                FontSize="13"
+                FontWeight="Bold"
+                Margin="0,0,0,12"
+                BorderThickness="0"
+                Cursor="Hand"/>
+
+            <!-- Status Message -->
+            <TextBlock 
+                x:Name="StatusText"
+                Text="" 
+                FontSize="11"
+                Foreground="#FF6B6B"
+                TextAlignment="Center"
+                TextWrapping="Wrap"
+                Margin="0,0,0,16"/>
+
+            <!-- Sign Up Links -->
+            <TextBlock 
+                FontSize="11"
+                TextAlignment="Center"
+                Foreground="#858585">
+                Don't have a Microsoft Account? 
+                <Hyperlink 
+                    Foreground="#00C7FF"
+                    RequestNavigate="Hyperlink_RequestNavigate"
+                    NavigateUri="https://signup.live.com">
+                    Create one
+                </Hyperlink>
+            </TextBlock>
+
+            <!-- Forgot Password Link -->
+            <TextBlock 
+                FontSize="11"
+                TextAlignment="Center"
+                Foreground="#858585"
+                Margin="0,8,0,0">
+                <Hyperlink 
+                    Foreground="#00C7FF"
+                    RequestNavigate="Hyperlink_RequestNavigate"
+                    NavigateUri="https://account.live.com/password/reset">
+                    Forgot password?
+                </Hyperlink>
+            </TextBlock>
+        </StackPanel>
+
+        <!-- Loading Indicator -->
+        <StackPanel 
+            x:Name="LoadingPanel"
+            VerticalAlignment="Center"
+            HorizontalAlignment="Center"
+            Visibility="Collapsed">
+            <TextBlock 
+                Text="Signing in..." 
+                FontSize="14"
+                Foreground="#CCCCCC"
+                TextAlignment="Center"
+                Margin="0,0,0,16"/>
+            <ProgressBar 
+                Width="200"
+                Height="4"
+                Background="#2D2D30"
+                Foreground="#00C7FF"
+                IsIndeterminate="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

@@ -1,0 +1,224 @@
+# ThuumLauncher - Microsoft Store Submission Checklist
+
+## 📋 Quick Start Checklist
+
+### Phase 1: Account Setup ⭐
+- [ ] Register for Microsoft Partner Center (https://partner.microsoft.com)
+- [ ] Complete account verification
+- [ ] Reserve app name "ThuumLauncher"
+- [ ] Save your Package Identity Name (from Partner Center)
+- [ ] Save your Publisher ID (from Partner Center)
+- [ ] Save your Publisher Display Name (from Partner Center)
+
+### Phase 2: Manifest Update ⭐
+- [ ] Update `Package.appxmanifest` with Partner Center Identity details
+- [ ] Run `build.bat` to create new MSIX with updated manifest
+- [ ] Verify MSIX created successfully (should be ~86 MB)
+
+### Phase 3: Signing ⭐
+- [ ] Download signing certificate from Partner Center (`.pfx` file)
+- [ ] Save certificate to: `C:\Users\blueg\ThuumLauncher\`
+- [ ] Run signing script:
+  ```powershell
+  .\sign-msix.ps1 -CertificatePath "path\to\your\cert.pfx"
+  ```
+- [ ] Verify signature succeeded
+- [ ] Confirm MSIX is now signed and ready
+
+### Phase 4: Store Listing Assets ⭐
+- [ ] Prepare app icon (300x300 pixels PNG/JPG)
+- [ ] Create screenshots (540x720 or larger, 3-9 screenshots)
+- [ ] Write app description (2-10 sentences)
+- [ ] Create privacy policy (or use template provided)
+- [ ] Prepare support contact email
+- [ ] Choose app category (Games > Utilities or similar)
+
+### Phase 5: Partner Center Setup ⭐
+- [ ] Go to your app in Partner Center
+- [ ] Fill in Description section
+- [ ] Upload all screenshots and images
+- [ ] Add privacy policy URL
+- [ ] Set pricing to "Free"
+- [ ] Select markets for publishing
+- [ ] Confirm age rating (usually "Everyone" / ESRB E)
+
+### Phase 6: Upload and Submit ⭐
+- [ ] Go to Packages section in Partner Center
+- [ ] Upload signed MSIX file
+- [ ] Wait for validation to complete (5-15 minutes)
+- [ ] Review any warnings or errors
+- [ ] Click "Submit for Certification"
+- [ ] Review and accept terms
+
+### Phase 7: Certification ⭐
+- [ ] Wait for certification (24-48 hours typically)
+- [ ] Monitor certification status in Partner Center
+- [ ] Address any issues if certification fails
+- [ ] Celebrate when published! 🎉
+
+---
+
+## 📱 Store Listing Requirements Checklist
+
+### Branding & Identity
+- [ ] App name: ThuumLauncher
+- [ ] App icon: 300x300px minimum
+- [ ] Publisher display name visible
+- [ ] All branding consistent
+
+### Content & Description
+- [ ] Description: Clear, accurate, compelling
+- [ ] Screenshots: Professional, representative of app
+- [ ] Release notes: What's new in version 1.0.0
+- [ ] No misleading claims
+- [ ] No external links to competing services
+
+### Privacy & Security
+- [ ] Privacy policy provided
+- [ ] Support contact email included
+- [ ] No hardcoded credentials
+- [ ] No personal data collection (or clearly disclosed)
+- [ ] No tracking without consent disclosure
+
+### Technical Requirements
+- [ ] MSIX is properly signed
+- [ ] Package Identity matches Partner Center
+- [ ] Version format: X.Y.Z.0 (e.g., 1.0.0.0)
+- [ ] All dependencies included
+- [ ] Runs without errors on Windows 11
+- [ ] All game links and features functional
+
+### Legal
+- [ ] Privacy policy terms accepted
+- [ ] Store policies reviewed
+- [ ] Age rating completed
+- [ ] ESRB content descriptors selected (if applicable)
+
+---
+
+## 🔧 Troubleshooting Quick Reference
+
+### MSIX Creation Failed
+```powershell
+# Rebuild with verbose output
+.\build.bat
+
+# Check manifest validity
+& "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\makeappx.exe" validate /v /p "ThuumLauncher.msix"
+```
+
+### Signing Failed
+```powershell
+# Verify certificate path is correct
+Test-Path "C:\path\to\cert.pfx"
+
+# Try signing with verbose output
+.\sign-msix.ps1 -CertificatePath "C:\path\to\cert.pfx"
+
+# Manually verify with signtool
+& "C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\signtool.exe" verify /pa /v "ThuumLauncher.msix"
+```
+
+### Upload Validation Failed
+- Check MSIX is signed with Partner Center certificate
+- Verify Package Identity Name matches exactly
+- Ensure Version number is in correct format (X.Y.Z.0)
+- Rebuild MSIX if manifest was recently updated
+
+### Certification Failed
+- Review Partner Center certification notes (usually specific errors)
+- Address issues mentioned in failure report
+- Test app thoroughly before resubmission
+- Contact Microsoft Store Support if unclear
+
+---
+
+## 📧 Important Contacts & Links
+
+**Microsoft Partner Center**: https://partner.microsoft.com/dashboard
+
+**Microsoft Store Docs**: https://docs.microsoft.com/en-us/windows/msix/
+
+**Store Policies**: https://docs.microsoft.com/en-us/windows/uwp/publish/store-policies
+
+**Support**: Available in Partner Center Dashboard under "Help & Support"
+
+---
+
+## ⏱️ Timeline Reference
+
+| Step | Typical Time |
+|------|-------------|
+| Account creation | 1-2 hours |
+| Account verification | 24-48 hours |
+| App reservation | Instant |
+| MSIX creation | 5-10 minutes |
+| Signing | 1-2 minutes |
+| Upload to Partner Center | 5-15 minutes |
+| Certification | 24-48 hours |
+| **Total (first time)** | **2-3 days** |
+| Updates (subsequent versions) | 12-24 hours |
+
+---
+
+## 💡 Pro Tips
+
+1. **Test locally first**:
+   ```powershell
+   Add-AppxPackage -Path "C:\Users\blueg\ThuumLauncher\ThuumLauncher.msix"
+   ```
+
+2. **Keep backups** of:
+   - Original MSIX (before signing)
+   - Certificate files
+   - Build scripts
+
+3. **Version management**:
+   - Start with 1.0.0.0
+   - Increment patch for bug fixes (1.0.1.0)
+   - Increment minor for features (1.1.0.0)
+   - Increment major for major updates (2.0.0.0)
+
+4. **Monitor your listing**:
+   - Check reviews and ratings
+   - Fix any reported issues quickly
+   - Push updates within 2 weeks of initial publish
+
+5. **Keep documentation**:
+   - Save all Partner Center identity info
+   - Keep certificate safe and backed up
+   - Document any changes for next update
+
+---
+
+## 📝 Notes
+
+**Package Path**: `C:\Users\blueg\ThuumLauncher\ThuumLauncher.msix`
+
+**Manifest Path**: `C:\Users\blueg\ThuumLauncher\Package.appxmanifest`
+
+**Build Script**: `C:\Users\blueg\ThuumLauncher\build.bat`
+
+**Sign Script**: `C:\Users\blueg\ThuumLauncher\sign-msix.ps1`
+
+**Submission Guide**: `C:\Users\blueg\ThuumLauncher\STORE_SUBMISSION_GUIDE.md`
+
+---
+
+## ✅ Ready to Submit?
+
+Before you submit to Partner Center, ensure:
+1. ✅ MSIX is built and signed
+2. ✅ Manifest updated with Partner Center info
+3. ✅ All store listing details complete
+4. ✅ Screenshots and assets ready
+5. ✅ Privacy policy available
+6. ✅ Support contact info included
+7. ✅ App tested on Windows 11
+
+**You're ready to submit!** 🚀
+
+---
+
+**Last Updated**: December 2024
+**Version**: 1.0

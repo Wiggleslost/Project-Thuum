@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    
+    <!-- App Properties -->
+    <Product>Microsoft Thuum</Product>
+    <AssemblyTitle>Microsoft Thuum</AssemblyTitle>
+    <AssemblyName>ThuumLauncher</AssemblyName>
+    <RootNamespace>ThuumLauncher</RootNamespace>
+    <Version>1.0.0.0</Version>
+    <FileVersion>1.0.0.0</FileVersion>
+    <Authors>Thuum Development Team</Authors>
+    <Description>A modern game launcher for discovering and playing your favorite games.</Description>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Microsoft Authentication Library for OAuth2 -->
+    <PackageReference Include="Microsoft.Identity.Client" Version="4.60.1" />
+    <!-- Microsoft Graph SDK for user profile data -->
+    <PackageReference Include="Microsoft.Graph" Version="5.42.0" />
+    <PackageReference Include="Azure.Identity" Version="1.11.0" />
+    <!-- SendGrid for email delivery -->
+    <PackageReference Include="SendGrid" Version="9.28.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Copy Assets folder to output directory -->
+    <None Update="Assets\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <!-- Copy StoreImages folder to output directory -->
+    <None Update="StoreImages\**\*">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+</Project>

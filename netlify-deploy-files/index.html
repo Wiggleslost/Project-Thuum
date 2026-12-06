@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🛍️ Thuum Launcher - Microsoft Store</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        header {
+            background: rgba(0, 0, 0, 0.7);
+            padding: 1rem 2rem;
+            border-bottom: 2px solid #0078d4;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-buttons button {
+            background: transparent;
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            transition: color 0.3s;
+        }
+
+        .nav-buttons button:hover {
+            color: #0078d4;
+        }
+
+        .nav-buttons .account-btn {
+            background: #0078d4;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .breadcrumb {
+            color: #0078d4;
+            margin-bottom: 2rem;
+            font-size: 0.9rem;
+        }
+
+        .breadcrumb a {
+            color: #0078d4;
+            text-decoration: none;
+            margin: 0 0.5rem;
+        }
+
+        .breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .product-header {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+            align-items: start;
+        }
+
+        .product-image {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+        }
+
+        .product-image img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .product-info h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .rating {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+        }
+
+        .stars {
+            color: #ffc107;
+            font-size: 1.1rem;
+        }
+
+        .price {
+            font-size: 1.5rem;
+            color: #0078d4;
+            margin-bottom: 1.5rem;
+            font-weight: bold;
+        }
+
+        .subscription-info {
+            background: rgba(255, 193, 7, 0.1);
+            border-left: 4px solid #ffc107;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 4px;
+        }
+
+        .subscription-info strong {
+            color: #ffc107;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .buttons button {
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .btn-get {
+            background: #0078d4;
+            color: white;
+        }
+
+        .btn-get:hover {
+            background: #005a9e;
+        }
+
+        .btn-share {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-share:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .description {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .description h3 {
+            color: #0078d4;
+            margin-bottom: 1rem;
+        }
+
+        .features {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .features h3 {
+            color: #0078d4;
+            margin-bottom: 1rem;
+        }
+
+        .features ul {
+            list-style: none;
+            columns: 2;
+            gap: 1.5rem;
+        }
+
+        .features li {
+            margin-bottom: 0.5rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .features li:before {
+            content: "✓";
+            color: #0078d4;
+            position: absolute;
+            left: 0;
+        }
+
+        .system-requirements {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .system-requirements h3 {
+            color: #0078d4;
+            margin-bottom: 1rem;
+        }
+
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .requirement-item {
+            border-left: 3px solid #0078d4;
+            padding-left: 1rem;
+        }
+
+        .requirement-item strong {
+            display: block;
+            color: #0078d4;
+            margin-bottom: 0.25rem;
+        }
+
+        .screenshots-section {
+            margin-bottom: 3rem;
+        }
+
+        .screenshots-section h2 {
+            color: #0078d4;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .screenshots-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .screenshot-item {
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s;
+        }
+
+        .screenshot-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 120, 212, 0.3);
+        }
+
+        .screenshot-item img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .screenshot-label {
+            background: rgba(0, 0, 0, 0.8);
+            padding: 0.75rem;
+            text-align: center;
+            font-size: 0.9rem;
+            color: #0078d4;
+            font-weight: bold;
+        }
+
+        .reviews-section {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .reviews-section h2 {
+            color: #0078d4;
+            margin-bottom: 1rem;
+        }
+
+        footer {
+            background: rgba(0, 0, 0, 0.9);
+            padding: 2rem;
+            margin-top: 3rem;
+            border-top: 1px solid #0078d4;
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+        }
+
+        @media (max-width: 768px) {
+            .product-header {
+                grid-template-columns: 1fr;
+            }
+
+            .features ul {
+                columns: 1;
+            }
+
+            .product-info h1 {
+                font-size: 1.8rem;
+            }
+
+            .buttons {
+                flex-direction: column;
+            }
+
+            .buttons button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="logo">
+            <img src="microsoft-store-logo.png" alt="Microsoft Store" style="width: 32px; height: 32px; object-fit: contain;">
+            <span>Microsoft Store</span>
+        </div>
+        <div class="nav-buttons">
+            <button>Games</button>
+            <button>Apps</button>
+            <button>Entertainment</button>
+            <button>Search</button>
+            <button class="account-btn">Sign in</button>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="#"> Home</a> > 
+            <a href="#"> Games</a> > 
+            <a href="#"> Launchers</a> > 
+            <strong>Thuum Launcher</strong>
+        </div>
+
+        <!-- Product Header -->
+        <div class="product-header">
+            <!-- Product Image -->
+            <div class="product-image">
+                <img src="The Elder Scrolls Online Thuum.png" alt="Thuum Launcher - The Elder Scrolls Online">
+            </div>
+
+            <!-- Product Info -->
+            <div class="product-info">
+                <h1>🎮 Thuum Launcher</h1>
+                
+                <div class="rating">
+                    <span class="stars">★★★★★</span>
+                    <span>(0 ratings)</span>
+                    <span style="color: #ffc107;">Coming Soon</span>
+                </div>
+
+                <div class="price">FREE</div>
+
+                <div class="subscription-info">
+                    <strong>💳 Subscription Required to Play</strong><br>
+                    App download is <strong>FREE</strong>, accessing games requires a subscription:
+                    <strong>$20/month + applicable taxes</strong>
+                </div>
+
+                <div class="buttons">
+                    <button class="btn-get">🎮 Get</button>
+                    <button class="btn-share">📤 Share</button>
+                </div>
+
+                <div class="description">
+                    <h3>✨ THUUM LAUNCHER</h3>
+                    <p><strong>Your Modern Game Discovery Platform</strong></p>
+                    <p style="margin-top: 1rem;">Thuum Launcher is a sleek, modern game launcher designed for PC gamers who want a unified, efficient way to discover and play their favorite games.</p>
+                    <p style="margin-top: 0.5rem;">With beautiful UI, powerful search, Microsoft account integration, and customizable settings, managing your game library has never been easier.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="features">
+            <h3>✨ Key Features</h3>
+            <ul>
+                <li>📚 Game Library Management - Organize your collection</li>
+                <li>🔍 Powerful Search - Find games instantly</li>
+                <li>👤 Microsoft Account Integration - Secure sign-in</li>
+                <li>⚙️ Customizable Settings - Personalize your experience</li>
+                <li>🌙 Modern UI Design - Beautiful and responsive</li>
+                <li>🚀 Quick Launch - One-click game access</li>
+                <li>💳 $20/month subscription to access games</li>
+            </ul>
+        </div>
+
+        <!-- Screenshots Section -->
+        <div class="screenshots-section">
+            <h2>📷 Game Library Screenshots</h2>
+            <div class="screenshots-grid">
+                <div class="screenshot-item">
+                    <img src="The Elder Scrolls Online Thuum.png" alt="The Elder Scrolls Online">
+                    <div class="screenshot-label">The Elder Scrolls Online</div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="Starfield Thuum.png" alt="Starfield">
+                    <div class="screenshot-label">Starfield</div>
+                </div>
+                <div class="screenshot-item">
+                    <img src="Halo Thuum.png" alt="Halo">
+                    <div class="screenshot-label">Halo: The Master Chief Collection</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Requirements -->
+        <div class="system-requirements">
+            <h3>📋 System Requirements</h3>
+            <div class="requirements-grid">
+                <div class="requirement-item">
+                    <strong>OS</strong>
+                    Windows 10 (Build 19041) or Windows 11
+                </div>
+                <div class="requirement-item">
+                    <strong>Processor</strong>
+                    Intel or AMD with 2+ cores
+                </div>
+                <div class="requirement-item">
+                    <strong>RAM</strong>
+                    2 GB minimum
+                </div>
+                <div class="requirement-item">
+                    <strong>Storage</strong>
+                    100 MB free disk space
+                </div>
+                <div class="requirement-item">
+                    <strong>Graphics</strong>
+                    DirectX 12 compatible
+                </div>
+                <div class="requirement-item">
+                    <strong>Internet</strong>
+                    Broadband required for online features
+                </div>
+            </div>
+        </div>
+
+        <!-- Additional Info -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem; margin-bottom: 2rem;">
+            <div>
+                <strong style="color: #0078d4;">Publisher</strong><br>
+                Thuum Development Team
+            </div>
+            <div>
+                <strong style="color: #0078d4;">Release Date</strong><br>
+                December 2026
+            </div>
+            <div>
+                <strong style="color: #0078d4;">Category</strong><br>
+                Games > Utilities
+            </div>
+            <div>
+                <strong style="color: #0078d4;">Size</strong><br>
+                ~250 MB
+            </div>
+            <div>
+                <strong style="color: #0078d4;">Subscription Cost</strong><br>
+                $20/month + taxes (Game Access)
+            </div>
+            <div>
+                <strong style="color: #0078d4;">Age Rating</strong><br>
+                PEGI 3 / ESRB E
+            </div>
+        </div>
+
+        <!-- Reviews Section -->
+        <div class="reviews-section">
+            <h2>⭐ Reviews</h2>
+            <p>No reviews yet. Be the first to review this app!</p>
+            <div style="margin-top: 2rem; padding-top: 2rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                <div style="text-align: center; padding: 2rem; background: rgba(255,255,255,0.03); border-radius: 8px;">
+                    <div style="font-size: 1.3rem; margin-bottom: 0.5rem;">🎮 Coming Soon!</div>
+                    <div style="color: #ffc107;">★★★★★</div>
+                    <div style="margin-top: 1rem; font-style: italic;">
+                        "Be the first to review Thuum Launcher once it's available on the Microsoft Store!"
+                    </div>
+                    <div style="margin-top: 0.5rem; color: #888; font-size: 0.85rem;">
+                        Review date: Coming December 2026
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div style="max-width: 1400px; margin: 0 auto;">
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 2rem; margin-bottom: 2rem; text-align: left;">
+                <div>
+                    <strong style="color: #0078d4; display: block; margin-bottom: 0.5rem;">Microsoft Store</strong>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Home</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Games</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Apps</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Entertainment</a>
+                </div>
+                <div>
+                    <strong style="color: #0078d4; display: block; margin-bottom: 0.5rem;">Support</strong>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Help & Support</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Contact Us</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Report a Problem</a>
+                </div>
+                <div>
+                    <strong style="color: #0078d4; display: block; margin-bottom: 0.5rem;">Developer</strong>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Publish with Us</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Developer Account</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Submit App</a>
+                </div>
+                <div>
+                    <strong style="color: #0078d4; display: block; margin-bottom: 0.5rem;">Company</strong>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">About Microsoft</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Privacy</a>
+                    <a href="#" style="color: #888; text-decoration: none; display: block;">Terms of Use</a>
+                </div>
+            </div>
+            <div style="text-align: center; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
+                © 2026 Microsoft. All rights reserved. | 
+                <a href="#" style="color: #0078d4; text-decoration: none;">Privacy & Cookies</a> | 
+                <a href="#" style="color: #0078d4; text-decoration: none;">Terms of Use</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

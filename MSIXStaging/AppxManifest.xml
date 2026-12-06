@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap rescap">
+
+  <Identity
+    Name="TheElderScrollsOnlineKcro.MicrosoftThuum"
+    Publisher="CN=0AD48506-5E8C-41E3-8017-D662CD3E93C6"
+    Version="1.0.0.0" />
+
+  <Properties>
+    <DisplayName>Microsoft Thuum</DisplayName>
+    <PublisherDisplayName>The Elder Scrolls Online: Kcrolim LLC</PublisherDisplayName>
+    <Logo>Assets\minecraft.png</Logo>
+  </Properties>
+
+  <Dependencies>
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.17763.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Applications>
+    <Application
+      Id="ThuumLauncher"
+      Executable="ThuumLauncher.exe"
+      EntryPoint="Windows.FullTrustApplication">
+
+      <uap:VisualElements
+        DisplayName="Microsoft Thuum"
+        Square150x150Logo="Assets\minecraft.png"
+        Square44x44Logo="Assets\minecraft.png"
+        Description="A modern game launcher for PC gaming."
+        BackgroundColor="#202020">
+        <uap:DefaultTile />
+        <uap:SplashScreen Image="Assets\minecraft.png" />
+      </uap:VisualElements>
+    </Application>
+  </Applications>
+
+  <Capabilities>
+    <Capability Name="internetClient" />
+    <Capability Name="internetClientServer" />
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+</Package>

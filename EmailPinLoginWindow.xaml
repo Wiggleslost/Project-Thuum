@@ -1,0 +1,195 @@
+<Window x:Class="ThuumLauncher.EmailPinLoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Microsoft Thuum - Email PIN Sign In" 
+        Height="600" 
+        Width="500"
+        Background="#1E1E1E"
+        Foreground="#FFFFFF"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize"
+        WindowStyle="SingleBorderWindow">
+    
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="400">
+            
+            <!-- Header -->
+            <StackPanel HorizontalAlignment="Center" Margin="0,0,0,20">
+                <TextBlock Text="🔐 Microsoft Thuum" 
+                           FontSize="28" 
+                           FontWeight="Bold" 
+                           Foreground="#00D1D1"
+                           TextAlignment="Center"/>
+                <TextBlock Text="Secure Passwordless Sign In" 
+                           FontSize="14" 
+                           Foreground="#888888"
+                           TextAlignment="Center"
+                           Margin="0,5,0,0"/>
+            </StackPanel>
+
+            <!-- Email Input Section -->
+            <Border x:Name="EmailSection" Padding="0" Visibility="Visible">
+                <StackPanel Margin="0,0,0,0">
+                    
+                    <TextBlock Text="Enter your Microsoft email address" 
+                               FontSize="12" 
+                               Foreground="#CCCCCC"
+                               Margin="0,0,0,15"/>
+                    
+                    <TextBox x:Name="EmailTextBox"
+                             Height="45"
+                             Padding="12,10"
+                             FontSize="14"
+                             Background="#2D2D2D"
+                             Foreground="#FFFFFF"
+                             BorderBrush="#00D1D1"
+                             BorderThickness="2"
+                             TextWrapping="NoWrap"
+                             Margin="0,0,0,15"/>
+
+                    <Button x:Name="RequestPinButton"
+                            Content="Send PIN Code"
+                            Height="45"
+                            Background="#00D1D1"
+                            Foreground="#000000"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Cursor="Hand"
+                            Click="RequestPinButton_Click"
+                            Margin="0,0,0,15"/>
+
+                    <TextBlock x:Name="InfoMessage" 
+                               Text="We'll send a 6-digit code to your email"
+                               FontSize="11" 
+                               Foreground="#888888"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"/>
+                </StackPanel>
+            </Border>
+
+            <!-- PIN Entry Section -->
+            <Border x:Name="PinSection" Padding="0" Visibility="Collapsed">
+                <StackPanel Margin="0,0,0,0">
+                    
+                    <TextBlock x:Name="PinEmailDisplay"
+                               Text="PIN code sent to: user@example.com"
+                               FontSize="12" 
+                               Foreground="#00D1D1"
+                               TextAlignment="Center"
+                               TextWrapping="Wrap"
+                               Margin="0,0,0,15"/>
+                    
+                    <TextBlock Text="Enter the 6-digit PIN you received" 
+                               FontSize="12" 
+                               Foreground="#CCCCCC"
+                               Margin="0,0,0,15"/>
+                    
+                    <!-- PIN Input Boxes -->
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,0,0,20">
+                        <TextBox x:Name="Pin1" Width="50" Height="50" TextAlignment="Center" FontSize="24" MaxLength="1" KeyDown="PinBox_KeyDown" Margin="4,0" Background="#2D2D2D" Foreground="#FFFFFF" BorderBrush="#00D1D1" BorderThickness="2" Padding="10"/>
+                        <TextBox x:Name="Pin2" Width="50" Height="50" TextAlignment="Center" FontSize="24" MaxLength="1" KeyDown="PinBox_KeyDown" Margin="4,0" Background="#2D2D2D" Foreground="#FFFFFF" BorderBrush="#00D1D1" BorderThickness="2" Padding="10"/>
+                        <TextBox x:Name="Pin3" Width="50" Height="50" TextAlignment="Center" FontSize="24" MaxLength="1" KeyDown="PinBox_KeyDown" Margin="4,0" Background="#2D2D2D" Foreground="#FFFFFF" BorderBrush="#00D1D1" BorderThickness="2" Padding="10"/>
+                        <TextBox x:Name="Pin4" Width="50" Height="50" TextAlignment="Center" FontSize="24" MaxLength="1" KeyDown="PinBox_KeyDown" Margin="4,0" Background="#2D2D2D" Foreground="#FFFFFF" BorderBrush="#00D1D1" BorderThickness="2" Padding="10"/>
+                        <TextBox x:Name="Pin5" Width="50" Height="50" TextAlignment="Center" FontSize="24" MaxLength="1" KeyDown="PinBox_KeyDown" Margin="4,0" Background="#2D2D2D" Foreground="#FFFFFF" BorderBrush="#00D1D1" BorderThickness="2" Padding="10"/>
+                        <TextBox x:Name="Pin6" Width="50" Height="50" TextAlignment="Center" FontSize="24" MaxLength="1" KeyDown="PinBox_KeyDown" Margin="4,0" Background="#2D2D2D" Foreground="#FFFFFF" BorderBrush="#00D1D1" BorderThickness="2" Padding="10"/>
+                    </StackPanel>
+
+                    <Button x:Name="VerifyPinButton"
+                            Content="Verify PIN"
+                            Height="45"
+                            Background="#00D1D1"
+                            Foreground="#000000"
+                            FontSize="14"
+                            FontWeight="Bold"
+                            Cursor="Hand"
+                            Click="VerifyPinButton_Click"
+                            Margin="0,0,0,10"/>
+
+                    <Button x:Name="ResendPinButton"
+                            Content="Resend PIN"
+                            Height="40"
+                            Background="Transparent"
+                            Foreground="#00D1D1"
+                            FontSize="12"
+                            Cursor="Hand"
+                            Click="ResendPinButton_Click"
+                            Margin="0,0,0,10"/>
+
+                    <TextBlock x:Name="PinExpiredMessage" 
+                               Text="Code expires in: 15:00"
+                               FontSize="11" 
+                               Foreground="#888888"
+                               TextAlignment="Center"
+                               Margin="0,0,0,5"/>
+
+                    <TextBlock x:Name="PinAttemptsMessage" 
+                               Text="Attempts remaining: 3"
+                               FontSize="11" 
+                               Foreground="#FF6B6B"
+                               TextAlignment="Center"/>
+                </StackPanel>
+            </Border>
+
+            <!-- Error Message -->
+            <Border x:Name="ErrorBorder"
+                    Background="#3D2020"
+                    BorderBrush="#FF6B6B"
+                    BorderThickness="1"
+                    CornerRadius="5"
+                    Padding="12"
+                    Visibility="Collapsed"
+                    Margin="0,10,0,10">
+                <TextBlock x:Name="ErrorMessage" 
+                           Text="Error message"
+                           FontSize="12" 
+                           Foreground="#FF6B6B"
+                           TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- Success Message -->
+            <Border x:Name="SuccessBorder"
+                    Background="#203D20"
+                    BorderBrush="#6BFF6B"
+                    BorderThickness="1"
+                    CornerRadius="5"
+                    Padding="12"
+                    Visibility="Collapsed"
+                    Margin="0,10,0,10">
+                <TextBlock x:Name="SuccessMessage" 
+                           Text="Success!"
+                           FontSize="12" 
+                           Foreground="#6BFF6B"
+                           TextWrapping="Wrap"/>
+            </Border>
+
+            <!-- Guest Mode Button -->
+            <Button x:Name="GuestModeButton"
+                    Content="Continue as Guest"
+                    Height="40"
+                    Background="#2D2D2D"
+                    Foreground="#00D1D1"
+                    BorderBrush="#00D1D1"
+                    BorderThickness="1"
+                    FontSize="12"
+                    Cursor="Hand"
+                    Click="GuestModeButton_Click"
+                    Margin="0,15,0,0"/>
+
+            <!-- Footer Links -->
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Margin="0,10,0,0">
+                <Button Content="Help" 
+                        Background="Transparent" 
+                        Foreground="#00D1D1"
+                        Cursor="Hand"
+                        Click="HelpButton_Click"
+                        Margin="0,0,15,0"/>
+                <Separator Width="1" Background="#444444" Height="15" Margin="0,0,15,0"/>
+                <Button Content="Cancel" 
+                        Background="Transparent" 
+                        Foreground="#888888"
+                        Cursor="Hand"
+                        Click="CancelButton_Click"/>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>
